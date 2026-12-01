@@ -6,16 +6,16 @@ The checks use selected exact fusion data, finite lattice models, operator ident
 
 ## Reproduction
 
-Run the commands from the root of this repository. Install the [Weyl v0.1.0 CLI](https://github.com/weyl-lang/weyl/releases/tag/v0.1.0) and Python 3.10 or later. This entry runs the native inputs and independent K-matrix calculation.
+Run the commands from the root of this repository. Install the [Weyl CLI](https://github.com/weyl-lang/weyl) and Python 3.10 or later. This entry runs the native inputs and independent K-matrix calculation.
 
     python kong-corpus-finite-checks/verify.py --native-only
 
-For all checks, make the matching Weyl source available at the path used by the Cargo manifest. The v0.1.0 tag resolves to commit c6e0d7632c664ba91b89ec7a86df673dc195435a.
+For all checks, make the matching Weyl source available at the path used by the Cargo manifest:
 
-    git clone --branch v0.1.0 --depth 1 https://github.com/weyl-lang/weyl.git kong-corpus-finite-checks/weyl-src
+    git clone --depth 1 https://github.com/weyl-lang/weyl.git kong-corpus-finite-checks/weyl-src
     python kong-corpus-finite-checks/verify.py
 
-The Rust targets were built with Rust 1.100.1. Use --weylc and --cargo to select alternate executable paths, or --offline for an already populated Cargo cache. The pinned Cargo lock is used for the Rust targets. The expected negative cases are a direct-sum map that fails complex linearity, a wrong semion exchange sign, and an incorrectly normalized Cardy trace. The runner checks the intended diagnostics.
+The Rust targets use Rust edition 2024 (Rust 1.85+). Use --weylc and --cargo to select alternate executable paths, or --offline for an already populated Cargo cache. The pinned Cargo lock is used for the Rust targets. The expected negative cases are a direct-sum map that fails complex linearity, a wrong semion exchange sign, and an incorrectly normalized Cardy trace. The runner checks the intended diagnostics.
 
 ## Example scopes
 

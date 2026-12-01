@@ -6,12 +6,8 @@ use weyl_topo::FusionData;
 // Work in Q(zeta_8) so the twists and the normalized Gauss sum are exact.
 const FIELD: u32 = 8;
 const SEMION_FUSION: &[&[usize]] = &[&[0, 1], &[1, 0]];
-const FOUR_SECTOR_FUSION: &[&[usize]] = &[
-    &[0, 1, 2, 3],
-    &[1, 0, 3, 2],
-    &[2, 3, 0, 1],
-    &[3, 2, 1, 0],
-];
+const FOUR_SECTOR_FUSION: &[&[usize]] =
+    &[&[0, 1, 2, 3], &[1, 0, 3, 2], &[2, 3, 0, 1], &[3, 2, 1, 0]];
 
 struct PaperExample {
     name: &'static str,
@@ -54,8 +50,14 @@ fn four_sector_category(
             }
         }
     }
-    FusionData::new(FIELD, &["1", "e", "v", "epsilon"], |a, b| vec![a ^ b], f, Some(r))
-        .expect("the pointed fusion data must satisfy Weyl's coherence checks")
+    FusionData::new(
+        FIELD,
+        &["1", "e", "v", "epsilon"],
+        |a, b| vec![a ^ b],
+        f,
+        Some(r),
+    )
+    .expect("the pointed fusion data must satisfy Weyl's coherence checks")
 }
 
 fn double_semion() -> FusionData {
@@ -91,18 +93,28 @@ fn verify(example: &PaperExample, category: FusionData) {
 
     let r = |a: usize, b: usize| {
         let input = category.product(indices[a], indices[b]);
-        category.r(indices[a], indices[b], input[0], 0, 0)
+        category
+            .r(indices[a], indices[b], input[0], 0, 0)
             .expect("a pointed braiding coefficient")
             .embed(FIELD)
             .expect("braiding phase must lie in Q(zeta_8)")
     };
     for a in 0..rank {
-        assert_eq!(category.dual(indices[a]), indices[a], "{} dual", example.name);
+        assert_eq!(
+            category.dual(indices[a]),
+            indices[a],
+            "{} dual",
+            example.name
+        );
         for b in 0..rank {
             let c = example.fusion[a][b];
             assert_eq!(
-                category.product(indices[a], indices[b]), &[indices[c]],
-                "{} fusion {} × {}", example.name, example.paper_names[a], example.paper_names[b],
+                category.product(indices[a], indices[b]),
+                &[indices[c]],
+                "{} fusion {} × {}",
+                example.name,
+                example.paper_names[a],
+                example.paper_names[b],
             );
             assert_eq!(category.multiplicity(indices[a], indices[b], indices[c]), 1);
         }
@@ -113,7 +125,12 @@ fn verify(example: &PaperExample, category: FusionData) {
     let twists: Vec<_> = (0..rank).map(|a| r(a, a)).collect();
     let one = root(0);
     for a in 0..rank {
-        assert_eq!(twists[a], root(example.twist_exponents[a]), "{} twist", example.name);
+        assert_eq!(
+            twists[a],
+            root(example.twist_exponents[a]),
+            "{} twist",
+            example.name
+        );
         let mut transparent = true;
         for b in 0..rank {
             let mutual = r(a, b) * r(b, a);
@@ -122,9 +139,18 @@ fn verify(example: &PaperExample, category: FusionData) {
                 b'-' => root(4),
                 _ => unreachable!("paper signs are written as + and -"),
             };
-            assert_eq!(mutual, expected, "{} monodromy for ({a}, {b})", example.name);
+            assert_eq!(
+                mutual, expected,
+                "{} monodromy for ({a}, {b})",
+                example.name
+            );
             let ab = example.fusion[a][b];
-            assert_eq!(mutual * &twists[a] * &twists[b], twists[ab], "{} balancing", example.name);
+            assert_eq!(
+                mutual * &twists[a] * &twists[b],
+                twists[ab],
+                "{} balancing",
+                example.name
+            );
             transparent &= expected == one;
         }
         assert_eq!(transparent, a == 0, "{} transparent sectors", example.name);
@@ -137,11 +163,18 @@ fn verify(example: &PaperExample, category: FusionData) {
     } else {
         Cyclotomic::from_i64(FIELD, 2)
     };
-    assert_eq!(total_dimension.pow(2), Cyclotomic::from_i64(FIELD, rank as i64));
-    let gauss_sum = twists.iter().fold(Cyclotomic::zero(FIELD), |sum, twist| sum + twist);
     assert_eq!(
-        gauss_sum, &total_dimension * &root(example.central_charge_mod_8),
-        "{} normalized Gauss sum", example.name,
+        total_dimension.pow(2),
+        Cyclotomic::from_i64(FIELD, rank as i64)
+    );
+    let gauss_sum = twists
+        .iter()
+        .fold(Cyclotomic::zero(FIELD), |sum, twist| sum + twist);
+    assert_eq!(
+        gauss_sum,
+        &total_dimension * &root(example.central_charge_mod_8),
+        "{} normalized Gauss sum",
+        example.name,
     );
 
     // All groups here have order 2 or 4 and exponent 2. In rank 4 every candidate
@@ -154,9 +187,18 @@ fn verify(example: &PaperExample, category: FusionData) {
         .iter()
         .map(|&a| format!("{{1,{}}}", example.paper_names[a]))
         .collect();
-    let phase_table = example.twist_exponents.iter().map(i64::to_string).collect::<Vec<_>>().join(",");
+    let phase_table = example
+        .twist_exponents
+        .iter()
+        .map(i64::to_string)
+        .collect::<Vec<_>>()
+        .join(",");
     let fusion_labels = example.paper_names.join(",");
-    let boundaries = if boundaries.is_empty() { "none".to_owned() } else { boundaries.join(", ") };
+    let boundaries = if boundaries.is_empty() {
+        "none".to_owned()
+    } else {
+        boundaries.join(", ")
+    };
     println!(
         "Example {} {}: rank={rank}; labels=({fusion_labels}); twists=zeta_8^[{phase_table}]; c_- mod 8={}; Lagrangian subgroups={boundaries}",
         example.number, example.name, example.central_charge_mod_8,
@@ -227,5 +269,7 @@ fn main() {
     for (example, category) in examples {
         verify(&example, category);
     }
-    println!("PASS: Weyl coherent categories, all fusion/twist/monodromy checks, and Eq. (C7) in four cases.");
+    println!(
+        "PASS: Weyl coherent categories, all fusion/twist/monodromy checks, and Eq. (C7) in four cases."
+    );
 }

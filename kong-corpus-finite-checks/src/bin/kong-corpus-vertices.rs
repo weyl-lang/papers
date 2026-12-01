@@ -60,7 +60,10 @@ impl Algebra {
         for &i in unit_support {
             unit[i] = Q::one();
         }
-        Self { product: table, unit }
+        Self {
+            product: table,
+            unit,
+        }
     }
 
     fn dimension(&self) -> usize {
@@ -98,8 +101,7 @@ impl Algebra {
                 let by_input: Vec<_> = (0..n)
                     .map(|a| self.commutator(&self.basis(a), &self.basis(b)))
                     .collect();
-                (0..n)
-                    .map(move |j| by_input.iter().map(|column| column[j].clone()).collect())
+                (0..n).map(move |j| by_input.iter().map(|column| column[j].clone()).collect())
             })
             .collect();
         n - rank(rows, n)
@@ -147,15 +149,17 @@ fn open_string() {
     }
     assert_eq!(y(&a.basis(1), &a.basis(2)), a.basis(0));
     assert_eq!(y(&a.basis(2), &a.basis(1)), a.basis(3));
-    println!("PASS math/0308248 open-string: 8 units, 64 associativity triples, 16 opposite products; E01 E10 = E00 and E10 E01 = E11");
+    println!(
+        "PASS math/0308248 open-string: 8 units, 64 associativity triples, 16 opposite products; E01 E10 = E00 and E10 E01 = E11"
+    );
 }
 
 fn full_field() {
     let a = Algebra::new(3, &[0], |x, y| Some((x + y) % 3));
     let correlation = |indices: &[usize]| {
-        indices.iter().fold(a.unit.clone(), |value, &i| {
-            a.multiply(&value, &a.basis(i))
-        })
+        indices
+            .iter()
+            .fold(a.unit.clone(), |value, &i| a.multiply(&value, &a.basis(i)))
     };
     let (mut sewings, mut swaps, mut insertions) = (0, 0, 0);
     for arity in 1..=5 {
@@ -186,7 +190,9 @@ fn full_field() {
         }
     }
     assert_eq!((sewings, swaps, insertions), (4665, 1278, 363));
-    println!("PASS math/0511328 full-field: {sewings} finite sewings, {swaps} adjacent transpositions, {insertions} vacuum insertions over Q[C3]");
+    println!(
+        "PASS math/0511328 full-field: {sewings} finite sewings, {swaps} adjacent transpositions, {insertions} vacuum insertions over Q[C3]"
+    );
 }
 
 fn pairing_value(functional: &[Q], value: &[Q]) -> Q {
@@ -242,10 +248,26 @@ fn full_field_frobenius() {
                 let bp = a.basis(p);
                 let bq = a.basis(q);
                 assert_eq!(coefficient, &du[2 * q + p]);
-                add_scaled(&mut counit_left, &bq, &(coefficient.clone() * counit[p].clone()));
-                add_scaled(&mut counit_right, &bp, &(coefficient.clone() * counit[q].clone()));
-                add_scaled(&mut coassociate_left, &tensor(&delta(&bp), &bq), coefficient);
-                add_scaled(&mut coassociate_right, &tensor(&bp, &delta(&bq)), coefficient);
+                add_scaled(
+                    &mut counit_left,
+                    &bq,
+                    &(coefficient.clone() * counit[p].clone()),
+                );
+                add_scaled(
+                    &mut counit_right,
+                    &bp,
+                    &(coefficient.clone() * counit[q].clone()),
+                );
+                add_scaled(
+                    &mut coassociate_left,
+                    &tensor(&delta(&bp), &bq),
+                    coefficient,
+                );
+                add_scaled(
+                    &mut coassociate_right,
+                    &tensor(&bp, &delta(&bq)),
+                    coefficient,
+                );
             }
         }
         assert_eq!(counit_left, u);
@@ -276,7 +298,9 @@ fn full_field_frobenius() {
         }
     }
     assert_eq!(inverse[3], Q::new_i64(-2, 9).unwrap());
-    println!("PASS math/0603065 Frobenius: Gram det=-9, inverse[1,1]=-2/9; pairing invariance, coassociativity, both counits, both Frobenius equalities");
+    println!(
+        "PASS math/0603065 Frobenius: Gram det=-9, inverse[1,1]=-2/9; pairing invariance, coassociativity, both counits, both Frobenius equalities"
+    );
 }
 
 fn open_closed() {
@@ -315,20 +339,23 @@ fn open_closed() {
             assert_eq!(action(&u, &x), a.multiply(&x, &central[i]));
             for k in 0..5 {
                 let y = a.basis(k);
-                assert_eq!(action(&u, &a.multiply(&x, &y)), a.multiply(&action(&u, &x), &y));
+                assert_eq!(
+                    action(&u, &a.multiply(&x, &y)),
+                    a.multiply(&action(&u, &x), &y)
+                );
             }
         }
     }
-    println!("PASS math/0610293 open-closed: center dimension 2 of A=M2(Q) x Q; unital central embedding, 4 product pairs, 10 centrality pairs and 70 mixed associativity checks");
+    println!(
+        "PASS math/0610293 open-closed: center dimension 2 of A=M2(Q) x Q; unital central embedding, 4 product pairs, 10 centrality pairs and 70 mixed associativity checks"
+    );
 }
 
 fn cardy_geometry() {
     for n in [2, 3] {
         let a = matrices(n, false);
         let dimension = n * n;
-        let trace = |value: &[Q]| {
-            (0..n).fold(Q::zero(), |sum, i| sum + value[i * n + i].clone())
-        };
+        let trace = |value: &[Q]| (0..n).fold(Q::zero(), |sum, i| sum + value[i * n + i].clone());
         assert_eq!(a.center_dimension(), 1);
         assert_eq!(trace(&a.unit), integer(n as i64));
         let mut balanced_relations = Vec::new();
@@ -370,7 +397,9 @@ fn cardy_geometry() {
             .flat_map(|i| (0..n).map(move |j| tensor(&basis(n, i), &basis(n, j))))
             .collect();
         assert_eq!(rank(outer_products, dimension), dimension);
-        println!("PASS 1107.3649 Cardy geometry: n={n}; center and balanced quotient each dimension 1; full outer-product rank {dimension}; trace pairing, Cardy and separability on {dimension} matrix units");
+        println!(
+            "PASS 1107.3649 Cardy geometry: n={n}; center and balanced quotient each dimension 1; full outer-product rank {dimension}; trace pairing, Cardy and separability on {dimension} matrix units"
+        );
     }
 }
 

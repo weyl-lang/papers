@@ -33,11 +33,13 @@ fn open_annulus(unit: Unit, n: usize) -> Matrix {
 }
 
 fn cap_pair(operator: &Matrix, insertion: Unit, n: usize) -> Rational {
-    operator.iter().fold(Rational::zero(), |total, (&unit, coefficient)| {
-        let summand = matrix_unit_product(unit, insertion)
-            .map_or_else(Rational::zero, |output| coefficient * &counit(output, n));
-        total + summand
-    })
+    operator
+        .iter()
+        .fold(Rational::zero(), |total, (&unit, coefficient)| {
+            let summand = matrix_unit_product(unit, insertion)
+                .map_or_else(Rational::zero, |output| coefficient * &counit(output, n));
+            total + summand
+        })
 }
 
 fn left_right_trace(a: Unit, b: Unit, n: usize) -> Rational {
@@ -46,8 +48,7 @@ fn left_right_trace(a: Unit, b: Unit, n: usize) -> Rational {
     for i in 0..n {
         for j in 0..n {
             let probe = (i, j);
-            let image = matrix_unit_product(a, probe)
-                .and_then(|left| matrix_unit_product(left, b));
+            let image = matrix_unit_product(a, probe).and_then(|left| matrix_unit_product(left, b));
             if image == Some(probe) {
                 count += 1;
             }
@@ -58,7 +59,7 @@ fn left_right_trace(a: Unit, b: Unit, n: usize) -> Rational {
 
 fn check(n: usize) {
     let basis: Vec<_> = (0..n).flat_map(|i| (0..n).map(move |j| (i, j))).collect();
-    let closed_counit = Rational::from_i64((n*n) as i64);
+    let closed_counit = Rational::from_i64((n * n) as i64);
     let normalization = closed_counit.inv().expect("nonzero closed counit");
 
     for &input in &basis {

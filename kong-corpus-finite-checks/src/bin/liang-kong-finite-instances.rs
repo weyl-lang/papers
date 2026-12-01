@@ -20,7 +20,10 @@ fn conjugate_four_edges(input: &PauliPoly, sites: &[u32; 4]) -> PauliPoly {
         u = u.mul(&word(&[site], PauliAxis::X).add(&word(&[site], PauliAxis::Z)));
     }
     let normalization = fraction(16);
-    assert_eq!(u.mul(&u.adjoint()).scale(&normalization), PauliPoly::identity());
+    assert_eq!(
+        u.mul(&u.adjoint()).scale(&normalization),
+        PauliPoly::identity()
+    );
     u.mul(input).mul(&u.adjoint()).scale(&normalization)
 }
 
@@ -28,7 +31,9 @@ fn verify_duality() {
     let star = [0, 1, 2, 3];
     let plaquette = [0, 1, 4, 5];
     let projector = |sites: &[u32], axis| {
-        PauliPoly::identity().add(&word(sites, axis)).scale(&fraction(2))
+        PauliPoly::identity()
+            .add(&word(sites, axis))
+            .scale(&fraction(2))
     };
     let a = projector(&star, PauliAxis::X);
     let b = projector(&plaquette, PauliAxis::Z);
@@ -58,7 +63,11 @@ fn degrees(category: &FusionData, max_genus: usize) -> Vec<u128> {
     let matrices: Vec<Matrix> = (0..rank)
         .map(|a| {
             (0..rank)
-                .map(|target| (0..rank).map(|b| category.multiplicity(a, b, target) as u128).collect())
+                .map(|target| {
+                    (0..rank)
+                        .map(|b| category.multiplicity(a, b, target) as u128)
+                        .collect()
+                })
                 .collect()
         })
         .collect();
@@ -96,9 +105,10 @@ fn verify_degeneracies() {
     assert!(fibonacci[2..].iter().all(|&d| (7 * d) % 5 == 0));
     println!("2004.11904 PASS: Eq. (15), Pfaffian D_1..D_12 = {pfaffian:?}");
     println!("2004.11904 PASS: Eq. (15), Fibonacci D_1..D_12 = {fibonacci:?}");
-    println!("2004.11904 PASS: c D_g/2 is integral for both at genera 3..12; Pfaffian fails at g=2");
+    println!(
+        "2004.11904 PASS: c D_g/2 is integral for both at genera 3..12; Pfaffian fails at g=2"
+    );
 }
-
 
 // Corollary 5.18 reduces the GSD to the vacuum multiplicity of a tensor product.
 // Evaluate the right-hand side over Weyl's D(Z2) fusion table.
@@ -109,7 +119,8 @@ fn verify_boundary_dimensions() {
     let m = simple("m");
     let tensor = |left: &[u128; 4], right: &[u128; 4]| {
         std::array::from_fn(|target| {
-            (0..4).flat_map(|a| (0..4).map(move |b| (a, b)))
+            (0..4)
+                .flat_map(|a| (0..4).map(move |b| (a, b)))
                 .map(|(a, b)| left[a] * right[b] * toric.multiplicity(a, b, target) as u128)
                 .sum::<u128>()
         })
@@ -135,7 +146,9 @@ fn verify_boundary_dimensions() {
         assert_eq!(tensor(&mixed, &genus)[0], base);
         genus = tensor(&genus, &handle);
     }
-    println!("1607.08422 PASS: Cor. 5.18 fusion-side GSD, genera 0..8, closed/same/mixed boundaries");
+    println!(
+        "1607.08422 PASS: Cor. 5.18 fusion-side GSD, genera 0..8, closed/same/mixed boundaries"
+    );
 }
 
 fn main() {

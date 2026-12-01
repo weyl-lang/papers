@@ -87,13 +87,13 @@ def check(label, args, markers, expected_exit=0):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--weylc", default="weylc", help="Weyl v0.1.0 executable")
+    parser.add_argument("--weylc", default="weylc", help="Weyl CLI executable")
     parser.add_argument("--cargo", default="cargo", help="Cargo executable")
     parser.add_argument("--native-only", action="store_true", help="Run the Weyl inputs and the independent K-matrix check")
     parser.add_argument("--offline", action="store_true", help="Build Rust checks from the local Cargo cache")
     args = parser.parse_args()
 
-    check("Weyl release", [args.weylc, "--version"], ("weylc 0.1.0",))
+    check("Weyl release", [args.weylc, "--version"], ("weylc ",))
     for command, path, markers, code, options in NATIVE:
         check(f"{command} {path}", [args.weylc, command, path, *options], markers, code)
     check(

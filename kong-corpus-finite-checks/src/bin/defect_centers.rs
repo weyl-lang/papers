@@ -66,7 +66,8 @@ fn check_defect_tft() {
         sum.scale(&half)
     };
     let section = |i: usize, l: usize| {
-        first[i][0].mul(&second[0][l])
+        first[i][0]
+            .mul(&second[0][l])
             .add(&first[i][1].mul(&second[1][l]))
             .scale(&half)
     };
@@ -105,18 +106,27 @@ fn check_defect_tft() {
     // §4 counterexample to a map from center to center by restriction.
     assert!(!first[0][0].commutes_with(&first[0][1]));
     assert!(first[0][0].commutes_with(&first[1][1]));
-    println!("1107.0495 PASS: M2 trace-pairing center and balanced projectors, and diagonal-inclusion counterexample");
+    println!(
+        "1107.0495 PASS: M2 trace-pairing center and balanced projectors, and diagonal-inclusion counterexample"
+    );
 }
 
 fn canonical_basis(site: u32) -> [PauliPoly; 4] {
-    [PauliPoly::identity(), pauli(site, PauliAxis::X), pauli(site, PauliAxis::Y),
-     pauli(site, PauliAxis::Z)]
+    [
+        PauliPoly::identity(),
+        pauli(site, PauliAxis::X),
+        pauli(site, PauliAxis::Y),
+        pauli(site, PauliAxis::Z),
+    ]
 }
 
 fn commutant_dimension(algebra: &[PauliPoly], constraints: &[PauliPoly]) -> usize {
     // All inputs here are distinct Pauli monomials and the constraints are
     // invertible Pauli generators. Each conjugation is diagonal on this basis.
-    algebra.iter().filter(|word| constraints.iter().all(|g| word.commutes_with(g))).count()
+    algebra
+        .iter()
+        .filter(|word| constraints.iter().all(|g| word.commutes_with(g)))
+        .count()
 }
 
 fn check_lax_center() {
@@ -124,14 +134,22 @@ fn check_lax_center() {
     // the first factor. C=M4 is the full algebra on the two factors.
     let block_axis = canonical_basis(0);
     let matrix_axis = canonical_basis(1);
-    let ambient: Vec<_> = block_axis.iter().flat_map(|x| matrix_axis.iter().map(move |y| x.mul(y))).collect();
-    let block_diagonal: Vec<_> = [0, 3].into_iter().flat_map(|k| {
-        let block = &block_axis[k];
-        matrix_axis.iter().map(move |y| block.mul(y))
-    }).collect();
+    let ambient: Vec<_> = block_axis
+        .iter()
+        .flat_map(|x| matrix_axis.iter().map(move |y| x.mul(y)))
+        .collect();
+    let block_diagonal: Vec<_> = [0, 3]
+        .into_iter()
+        .flat_map(|k| {
+            let block = &block_axis[k];
+            matrix_axis.iter().map(move |y| block.mul(y))
+        })
+        .collect();
     let first_embedding = [matrix_axis[1].clone(), matrix_axis[3].clone()];
     let second_embedding = [
-        block_axis[3].clone(), matrix_axis[1].clone(), matrix_axis[3].clone(),
+        block_axis[3].clone(),
+        matrix_axis[1].clone(),
+        matrix_axis[3].clone(),
     ];
     let z_f = commutant_dimension(&block_diagonal, &first_embedding);
     let z_g = commutant_dimension(&ambient, &second_embedding);
@@ -153,14 +171,20 @@ fn check_lax_center() {
         }
     }
     let off_diagonal = &units[0][1];
-    assert!(first_embedding.iter().all(|a| off_diagonal.commutes_with(a)));
+    assert!(
+        first_embedding
+            .iter()
+            .all(|a| off_diagonal.commutes_with(a))
+    );
     assert!(!off_diagonal.commutes_with(&block_axis[3]));
     assert!(!off_diagonal.is_zero());
     println!("1307.5956 PASS: Eq. (5.37)-(5.40), center-composition map rank 2 into dimension 4");
 }
 
 fn xor_cosets(rank: u8, subgroup: &[u8]) -> Vec<u8> {
-    (0..rank).filter(|&a| subgroup.iter().all(|&b| a <= a ^ b)).collect()
+    (0..rank)
+        .filter(|&a| subgroup.iter().all(|&b| a <= a ^ b))
+        .collect()
 }
 
 fn phase_sign(value: &Cyclotomic, field: u32) -> u8 {
@@ -175,16 +199,22 @@ fn phase_sign(value: &Cyclotomic, field: u32) -> u8 {
 fn check_condensation_correction() {
     // C = D(Z2) ⊠ D(Z2). Bit labels in each factor are 1,e,m,em.
     let toric = FusionData::abelian_double(2);
-    let idx: Vec<_> = ["1", "e", "m", "em"].iter()
-        .map(|name| toric.names.iter().position(|label| label == *name).unwrap()).collect();
+    let idx: Vec<_> = ["1", "e", "m", "em"]
+        .iter()
+        .map(|name| toric.names.iter().position(|label| label == *name).unwrap())
+        .collect();
     let field = toric.n;
     // The signs below are ordinary characters because the pointed associator is trivial.
     for a in 0usize..4 {
         for b in 0usize..4 {
             for c in 0usize..4 {
                 let f = toric.f(
-                    idx[a], idx[b], idx[c], idx[a ^ b ^ c],
-                    (idx[a ^ b], 0, 0), (idx[b ^ c], 0, 0),
+                    idx[a],
+                    idx[b],
+                    idx[c],
+                    idx[a ^ b ^ c],
+                    (idx[a ^ b], 0, 0),
+                    (idx[b ^ c], 0, 0),
                 );
                 assert_eq!(f, Cyclotomic::one(field));
             }
@@ -197,21 +227,27 @@ fn check_condensation_correction() {
         assert_eq!(toric.product(a, b), &[c]);
         phase_sign(&toric.r(a, b, c, 0, 0).unwrap(), field)
     };
-    let exchange = |x: u8, y: u8| {
-        exchange_in_layer(x & 3, y & 3) ^ exchange_in_layer(x >> 2, y >> 2)
-    };
+    let exchange =
+        |x: u8, y: u8| exchange_in_layer(x & 3, y & 3) ^ exchange_in_layer(x >> 2, y >> 2);
     // A is 1⊕e_1. The algebra B adds the e_2 condensate on the wall.
     let a = [0, 1];
     let b = [0, 1, 4, 5];
     assert!(b.iter().all(|&i| b.iter().all(|&j| exchange(i, j) == 0)));
     let b_cosets = xor_cosets(16, &b);
     let a_cosets = xor_cosets(16, &a);
-    let local = a_cosets.iter().filter(|&&x| exchange(x, 1) ^ exchange(1, x) == 0).count();
+    let local = a_cosets
+        .iter()
+        .filter(|&&x| exchange(x, 1) ^ exchange(1, x) == 0)
+        .count();
     assert_eq!((a_cosets.len(), local, b_cosets.len()), (8, 4, 4));
 
-    let characters: Vec<BTreeMap<u8, u8>> = (0u8..4).map(|p| {
-        b.iter().map(|&h| (h, (p & 1) * (h & 1) ^ (p >> 1) * (h >> 2))).collect()
-    }).collect();
+    let characters: Vec<BTreeMap<u8, u8>> = (0u8..4)
+        .map(|p| {
+            b.iter()
+                .map(|&h| (h, (p & 1) * (h & 1) ^ (p >> 1) * (h >> 2)))
+                .collect()
+        })
+        .collect();
     let mut compatible = BTreeSet::new();
     let mut incompatible = BTreeSet::new();
     // Each graded support orbit has a right-regular module. Relative left
@@ -225,7 +261,8 @@ fn check_condensation_correction() {
                 }
             }
             let follows_diagram = b.iter().all(|&translate| {
-                a.iter().all(|&h| character[&h] == exchange(support ^ translate, h))
+                a.iter()
+                    .all(|&h| character[&h] == exchange(support ^ translate, h))
             });
             if follows_diagram {
                 compatible.insert((support, label));
@@ -234,9 +271,14 @@ fn check_condensation_correction() {
             }
         }
     }
-    assert_eq!((compatible.len() + incompatible.len(), compatible.len()), (16, 8));
+    assert_eq!(
+        (compatible.len() + incompatible.len(), compatible.len()),
+        (16, 8)
+    );
     assert_eq!(compatible.len(), (a_cosets.len() / 2) * 2); // rank after replacing B by B/A.
-    println!("erratum-2021-115607 PASS: Eq. (1), unrestricted rank 16, compatible relative rank 8, local-phase rank 4");
+    println!(
+        "erratum-2021-115607 PASS: Eq. (1), unrestricted rank 16, compatible relative rank 8, local-phase rank 4"
+    );
 }
 
 fn main() {
