@@ -1,0 +1,130 @@
+# Finite Vect(C) Cardy specialization in the real Pauli basis I, X, Z, XZ.
+# Rep(Z2 x Z2) labels separate the four basis lines; forget the grading for Vec.
+theory MatrixOpenClosed braided
+object O C
+generator mo : O O -> O
+generator uo : -> O
+generator cop : O -> O O
+generator eo : O ->
+generator mc : C C -> C
+generator uc : -> C
+generator cc : C -> C C
+generator ec : C ->
+generator zip : C -> O
+generator cozip : O -> C
+
+rule open_associative : (mo * O) ; mo = (O * mo) ; mo
+rule open_unit_left : (uo * O) ; mo = O
+rule open_unit_right : (O * uo) ; mo = O
+rule open_coassociative : cop ; (cop * O) = cop ; (O * cop)
+rule open_counit_left : cop ; (eo * O) = O
+rule open_counit_right : cop ; (O * eo) = O
+rule open_frobenius_left : mo ; cop = (O * cop) ; (mo * O)
+rule open_frobenius_right : mo ; cop = (cop * O) ; (O * mo)
+rule open_symmetric_pairing : braid[O,O] ; mo ; eo = mo ; eo
+rule open_special : cop ; mo = O
+rule closed_associative : (mc * C) ; mc = (C * mc) ; mc
+rule closed_unit_left : (uc * C) ; mc = C
+rule closed_unit_right : (C * uc) ; mc = C
+rule closed_coassociative : cc ; (cc * C) = cc ; (C * cc)
+rule closed_counit_left : cc ; (ec * C) = C
+rule closed_counit_right : cc ; (C * ec) = C
+rule closed_frobenius_left : mc ; cc = (C * cc) ; (mc * C)
+rule closed_frobenius_right : mc ; cc = (cc * C) ; (C * mc)
+rule closed_commutative : braid[C,C] ; mc = mc
+rule zip_algebra_map : mc ; zip = (zip * zip) ; mo
+rule zip_unit : uc ; zip = uo
+rule center : (zip * O) ; braid[O,O] ; mo = (zip * O) ; mo
+rule adjoint_pairing : (zip * O) ; mo ; eo = (C * cozip) ; mc ; ec
+rule cardy : cozip ; zip = cop ; braid[O,O] ; mo
+rule center_split : zip ; cozip = C
+
+theorem paired_annulus : ((cozip ; zip) * O) ; mo ; eo = ((cop ; braid[O,O] ; mo) * O) ; mo ; eo by cardy
+
+instance matrix_two in rep Z2 x Z2
+  O = 1 + c0r1 + c0r2 + c0r3
+  C = 1
+  uo : -> 1 = 1
+  eo : 1 -> = 4
+  mo : 1 1 -> 1 = 1
+  mo : 1 c0r1 -> c0r1 = 1
+  mo : 1 c0r2 -> c0r2 = 1
+  mo : 1 c0r3 -> c0r3 = 1
+  mo : c0r1 1 -> c0r1 = 1
+  mo : c0r1 c0r1 -> 1 = 1
+  mo : c0r1 c0r2 -> c0r3 = 1
+  mo : c0r1 c0r3 -> c0r2 = 1
+  mo : c0r2 1 -> c0r2 = 1
+  mo : c0r2 c0r1 -> c0r3 = -1
+  mo : c0r2 c0r2 -> 1 = 1
+  mo : c0r2 c0r3 -> c0r1 = -1
+  mo : c0r3 1 -> c0r3 = 1
+  mo : c0r3 c0r1 -> c0r2 = -1
+  mo : c0r3 c0r2 -> c0r1 = 1
+  mo : c0r3 c0r3 -> 1 = -1
+  cop : 1 -> 1 1 = 1/4
+  cop : 1 -> c0r1 c0r1 = 1/4
+  cop : 1 -> c0r2 c0r2 = 1/4
+  cop : 1 -> c0r3 c0r3 = -1/4
+  cop : c0r1 -> c0r1 1 = 1/4
+  cop : c0r1 -> 1 c0r1 = 1/4
+  cop : c0r1 -> c0r3 c0r2 = 1/4
+  cop : c0r1 -> c0r2 c0r3 = -1/4
+  cop : c0r2 -> c0r2 1 = 1/4
+  cop : c0r2 -> c0r3 c0r1 = -1/4
+  cop : c0r2 -> 1 c0r2 = 1/4
+  cop : c0r2 -> c0r1 c0r3 = 1/4
+  cop : c0r3 -> c0r3 1 = 1/4
+  cop : c0r3 -> c0r2 c0r1 = -1/4
+  cop : c0r3 -> c0r1 c0r2 = 1/4
+  cop : c0r3 -> 1 c0r3 = 1/4
+  mc : 1 1 -> 1 = 1
+  uc : -> 1 = 1
+  cc : 1 -> 1 1 = 1/4
+  ec : 1 -> = 4
+  zip : 1 -> 1 = 1
+  cozip : 1 -> 1 = 4/4
+
+instance wrong_closed_trace in rep Z2 x Z2
+  O = 1 + c0r1 + c0r2 + c0r3
+  C = 1
+  uo : -> 1 = 1
+  eo : 1 -> = 4
+  mo : 1 1 -> 1 = 1
+  mo : 1 c0r1 -> c0r1 = 1
+  mo : 1 c0r2 -> c0r2 = 1
+  mo : 1 c0r3 -> c0r3 = 1
+  mo : c0r1 1 -> c0r1 = 1
+  mo : c0r1 c0r1 -> 1 = 1
+  mo : c0r1 c0r2 -> c0r3 = 1
+  mo : c0r1 c0r3 -> c0r2 = 1
+  mo : c0r2 1 -> c0r2 = 1
+  mo : c0r2 c0r1 -> c0r3 = -1
+  mo : c0r2 c0r2 -> 1 = 1
+  mo : c0r2 c0r3 -> c0r1 = -1
+  mo : c0r3 1 -> c0r3 = 1
+  mo : c0r3 c0r1 -> c0r2 = -1
+  mo : c0r3 c0r2 -> c0r1 = 1
+  mo : c0r3 c0r3 -> 1 = -1
+  cop : 1 -> 1 1 = 1/4
+  cop : 1 -> c0r1 c0r1 = 1/4
+  cop : 1 -> c0r2 c0r2 = 1/4
+  cop : 1 -> c0r3 c0r3 = -1/4
+  cop : c0r1 -> c0r1 1 = 1/4
+  cop : c0r1 -> 1 c0r1 = 1/4
+  cop : c0r1 -> c0r3 c0r2 = 1/4
+  cop : c0r1 -> c0r2 c0r3 = -1/4
+  cop : c0r2 -> c0r2 1 = 1/4
+  cop : c0r2 -> c0r3 c0r1 = -1/4
+  cop : c0r2 -> 1 c0r2 = 1/4
+  cop : c0r2 -> c0r1 c0r3 = 1/4
+  cop : c0r3 -> c0r3 1 = 1/4
+  cop : c0r3 -> c0r2 c0r1 = -1/4
+  cop : c0r3 -> c0r1 c0r2 = 1/4
+  cop : c0r3 -> 1 c0r3 = 1/4
+  mc : 1 1 -> 1 = 1
+  uc : -> 1 = 1
+  cc : 1 -> 1 1 = 1/5
+  ec : 1 -> = 5
+  zip : 1 -> 1 = 1
+  cozip : 1 -> 1 = 4/5

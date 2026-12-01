@@ -1,0 +1,22 @@
+-- Kong-Wen, arXiv:1405.5858v1, Example 8, Appendix C.1.a.
+-- A square-lattice representative of the paper's D(Z₂) order on a cylinder.
+model  Kong-Wen Example 8: the fixed point of the Z₂ gauge order
+given  Λ    : square lattice on a cylinder (circumference L, height W)
+given  ∂Λ   : boundary of Λ at y = 0 with dangling edges d_i
+given  ∂top : smooth termination of Λ at y = W
+given  σ    : qubit on edges(Λ)
+given  J    : positive integer
+
+define A_v ≔ ∏_{l ∋ v} σˣ_l               for v ∈ vertices(Λ)
+define B_p ≔ ∏_{l ∈ ∂p} σᶻ_l              for p ∈ plaquettes(Λ)
+define P_i ≔ σᶻ_{d_i} σᶻ_{h_i} σᶻ_{d_{i+1}} for i ∈ cells(∂Λ)
+define bulk ≔ gauge ℤ₂ in (J · paramagnet on vertices(Λ)) with flux energy J
+define rough ≔ boundary terms of bulk at ∂Λ condensing {1, e}
+define H ≔ bulk − rough
+define H_explicit ≔ − J Σ_v A_v − J Σ_p B_p − Σ_i P_i
+
+claim  H : Hermitian, local
+claim  [A_v, B_p] = 0
+claim  H = H_explicit
+claim  ∂Λ condenses {1, e}
+claim  ∂top condenses {1, m}

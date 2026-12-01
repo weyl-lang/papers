@@ -1,0 +1,34 @@
+# 1706.06904v2 Definition 4.1 and Theorem 6.10, finite specialization.
+# 0708.1897 Eq. (2.1) and Lemma 2.3, special Frobenius equations.
+# The algebra is 1 plus the nontrivial boson e inside D(Z2).
+theory SeparableZ2 braided
+object A
+generator mu : A A -> A
+generator eta : -> A
+generator delta : A -> A A
+generator epsilon : A ->
+generator two : ->
+rule associative : (mu * A) ; mu = (A * mu) ; mu
+rule left_unit : (eta * A) ; mu = A
+rule right_unit : (A * eta) ; mu = A
+rule coassociative : delta ; (delta * A) = delta ; (A * delta)
+rule left_counit : delta ; (epsilon * A) = A
+rule right_counit : delta ; (A * epsilon) = A
+rule left_bimodule : mu ; delta = (A * delta) ; (mu * A)
+rule right_bimodule : mu ; delta = (delta * A) ; (A * mu)
+rule section : delta ; mu = A
+rule special_scalar : eta ; epsilon = two
+rule commutative : braid[A,A] ; mu = mu
+instance electric_algebra in double 2
+  A = 1 + e
+  mu : 1 1 -> 1 = 1
+  mu : 1 e -> e = 1
+  mu : e 1 -> e = 1
+  mu : e e -> 1 = 1
+  eta : -> 1 = 1
+  delta : 1 -> 1 1 = 1/2
+  delta : 1 -> e e = 1/2
+  delta : e -> 1 e = 1/2
+  delta : e -> e 1 = 1/2
+  epsilon : 1 -> = 2
+  two : -> = 2

@@ -1,0 +1,21 @@
+# Kong and Zheng arXiv:2102.04814v2, Definition 2.0.5 and Example 2.0.6(2).
+# B = 0+1 in the Z2-graded category. Forgetting the grading gives C direct sum C.
+# The degree-0 block is the input map and the degree-1 block is the fixed identity.
+theory DirectSumByV
+object B
+generator Ff : B -> B
+generator Fg : B -> B
+generator Fgf : B -> B
+generator Fzero : B -> B
+generator zero : B -> B
+theorem ordinary_functor_composition : Ff ; Fg = Fgf
+theorem hom_linearity_zero : Fzero = zero
+instance one_dimensional_summands in cyclic 2
+  B = 0 + 1
+  Ff : 0 -> 0 = 2
+  Ff : 1 -> 1 = 1
+  Fg : 0 -> 0 = 3
+  Fg : 1 -> 1 = 1
+  Fgf : 0 -> 0 = 6
+  Fgf : 1 -> 1 = 1
+  Fzero : 1 -> 1 = 1

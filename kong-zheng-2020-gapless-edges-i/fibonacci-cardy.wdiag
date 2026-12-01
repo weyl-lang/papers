@@ -1,0 +1,23 @@
+# arXiv:1905.04924v4, Examples 4.11, 4.15 and 4.18 at X = Fibonacci tau.
+# The object of internal endomorphisms is X X = 1 + tau.
+theory FibonacciCardyInternalEnd
+object X
+generator ev : X X ->
+generator coev : -> X X
+generator dimension : ->
+rule snake_left : (coev * X) ; (X * ev) = X
+rule snake_right : (X * coev) ; (ev * X) = X
+rule algebra_unit_left : (coev * X * X) ; (X * ev * X) = X * X
+rule algebra_unit_right : (X * X * coev) ; (X * ev * X) = X * X
+rule multiplication_assoc : (X * ev * X * X * X) ; (X * ev * X) = (X * X * X * ev * X) ; (X * ev * X)
+rule comultiplication_assoc : (X * coev * X) ; (X * coev * X * X * X) = (X * coev * X) ; (X * X * X * coev * X)
+rule counit_left : (X * coev * X) ; (ev * X * X) = X * X
+rule counit_right : (X * coev * X) ; (X * X * ev) = X * X
+rule frobenius_left : (X * ev * X) ; (X * coev * X) = (X * X * X * coev * X) ; (X * ev * X * X * X)
+rule frobenius_right : (X * ev * X) ; (X * coev * X) = (X * coev * X * X * X) ; (X * X * X * ev * X)
+rule special_loop : coev ; ev = dimension
+instance fibonacci_cardy in fibonacci
+  X = τ
+  ev : τ τ -> = 1
+  coev : -> τ τ = z+z^-1
+  dimension : -> = z+z^-1

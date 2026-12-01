@@ -1,0 +1,21 @@
+# Kong and Zheng, arXiv:2102.04814, Example 2.0.6(1).
+# The diagrams are in the convention f ; g means g composed after f.
+theory TensorByV
+object A B C V
+generator f : A -> B
+generator g : B -> C
+generator tensored_f : A V -> B V
+generator tensored_g : B V -> C V
+rule f_tensor : tensored_f = f * V
+rule g_tensor : tensored_g = g * V
+theorem preserves_composition : tensored_f ; tensored_g = (f ; g) * V
+theorem preserves_identity : (A * V) ; (A * V) = A * V
+instance scalar_vec in cyclic 1
+  A = 0
+  B = 0
+  C = 0
+  V = 0
+  f : 0 -> 0 = 2
+  g : 0 -> 0 = 3
+  tensored_f : 0 0 -> 0 0 = 2
+  tensored_g : 0 0 -> 0 0 = 3

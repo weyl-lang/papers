@@ -1,0 +1,58 @@
+# Kong-Wen, arXiv:1405.5858v1, Example 8 and Appendix C, Eq. (C2).
+# Paper labels E,V,P correspond to Weyl e,m,em.
+theory KongWenToric braided
+object E V P
+generator ee : E E ->
+generator vv : V V ->
+generator pp : P P ->
+generator ev : E V -> P
+generator ep : E P -> V
+generator vp : V P -> E
+generator un_ee : -> E E
+generator un_vv : -> V V
+generator un_pp : -> P P
+generator un_ev : P -> E V
+generator un_ep : V -> E P
+generator un_vp : E -> V P
+generator minus_pp : P P -> P P
+generator minus_pe : P E -> P E
+generator minus_pv : P V -> P V
+generator minus_ev : E V -> E V
+rule fuse_ee : ee ; un_ee = E * E
+rule fuse_vv : vv ; un_vv = V * V
+rule fuse_pp : pp ; un_pp = P * P
+rule fuse_ev : ev ; un_ev = E * V
+rule fuse_ep : ep ; un_ep = E * P
+rule fuse_vp : vp ; un_vp = V * P
+rule split_ee : un_ee ; ee = 1
+rule split_vv : un_vv ; vv = 1
+rule split_pp : un_pp ; pp = 1
+rule split_ev : un_ev ; ev = P
+rule split_ep : un_ep ; ep = V
+rule split_vp : un_vp ; vp = E
+rule exchange_e : braid[E,E] = E * E
+rule exchange_v : braid[V,V] = V * V
+rule exchange_p : braid[P,P] = minus_pp
+rule monodromy_pe : braid[P,E] ; braid[E,P] = minus_pe
+rule monodromy_pv : braid[P,V] ; braid[V,P] = minus_pv
+rule monodromy_ev : braid[E,V] ; braid[V,E] = minus_ev
+instance toric_case in double 2
+  E = e
+  V = m
+  P = em
+  ee : e e -> = 1
+  vv : m m -> = 1
+  pp : em em -> = 1
+  ev : e m -> em = 1
+  ep : e em -> m = 1
+  vp : m em -> e = 1
+  un_ee : -> e e = 1
+  un_vv : -> m m = 1
+  un_pp : -> em em = 1
+  un_ev : em -> e m = 1
+  un_ep : m -> e em = 1
+  un_vp : e -> m em = 1
+  minus_pp : em em -> em em = -1
+  minus_pe : em e -> em e = -1
+  minus_pv : em m -> em m = -1
+  minus_ev : e m -> e m = -1

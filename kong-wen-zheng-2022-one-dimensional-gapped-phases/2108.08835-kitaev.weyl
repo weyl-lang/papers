@@ -1,0 +1,15 @@
+-- arXiv:2108.08835 §2.4, the bulk terms at the two open-chain fixed points.
+-- γ_i = γ_{i,1}, η_i = γ_{i,2}; drop the constant μ N/2.
+model  Kong-Wen-Zheng: two Kitaev chain fixed points
+given  Λ : open chain of 4 sites
+given  γ, η : Majorana on vertices(Λ)
+given  u : real number
+-- u = μ/2 = 1/2 at the onsite fixed point.
+define H_onsite ≔ − u Σ_i i γ_i η_i
+define H_shift ≔ − Σ_i i γ_i η_{i+1}
+claim  H_onsite : Hermitian
+claim  H_shift : Hermitian
+claim  [γ_i, η_i]₊ = 0
+claim  [γ_i, γ_i]₊ = 2
+claim  [η_i, η_i]₊ = 2
+claim  [i γ_i η_i, i γ_j η_j] = 0

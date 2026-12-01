@@ -1,0 +1,21 @@
+# Kong-Wen, arXiv:1405.5858v1, Example 7 and Appendix C, Eq. (C5).
+# The paper's e is s in Weyl. In this instance z = i.
+theory KongWenSemion braided
+object S
+generator fuse : S S ->
+generator split : -> S S
+generator phase : S S -> S S
+rule fusion_to_vacuum : fuse ; split = S * S
+rule fusion_from_vacuum : split ; fuse = 1
+rule exchange : braid[S,S] = phase
+rule two_exchanges : braid[S,S] ; braid[S,S] = phase ; phase
+instance semion_case in semion
+  S = s
+  fuse : s s -> = 1
+  split : -> s s = 1
+  phase : s s -> s s = z
+instance wrong_exchange in semion
+  S = s
+  fuse : s s -> = 1
+  split : -> s s = 1
+  phase : s s -> s s = -z
