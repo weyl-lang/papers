@@ -11,9 +11,9 @@
 --   Sec. 4 (Fig. 4, Eqs. 16–20, Prop. 4.1): Untwisted subgroup boundary (K, 1) projectors A_v^K and
 --     T_l^K (= B_s^K on boundary edges), boundary Hamiltonian Hb, total H = H₀ + Hb (H_{G,K}, Eq. 16),
 --     boundary-commuting ribbon algebra C_ξ, and Lagrangian condensation algebra 𝒜(K) (Eq. 19).
---   Sec. 5 (Figs. 5–7, Eqs. 21–31, Lemma 5.1, Props. 5.1–5.2, Thm. 5.1, Remark 5.4): 2-cocycle
---     twisted boundaries (K, φ) with φ ∈ H²(K, ℂ×), captured via Ribbon(G) `solve` (including the
---     nontrivial cocycle boundary A_H^μ on ℤ₂xℤ₂ with [μ] = [1]).
+--   Sec. 5 (Eqs. 21–31, Thm. 5.1, Remark 5.4) gives a twisted lattice construction and character.
+--     The Hamiltonian below omits these twists. On ℤ₂xℤ₂ the scalar solutions include A_H^μ
+--     with nonzero class coordinate [1], a comparison with the twisted character on commuting pairs.
 --   Sec. 6 & App. B (Thm. 6.1, App. B.3): (C, F) duality in S₃; D₄ appears in App. B.3 as Z(a) ≃ D₄ in A₆.
 --
 -- Scope & convention notes:
@@ -22,8 +22,8 @@
 --   2. Cylinder GSD: BSW Sec. 7 leaves non-planar surfaces open; `dim ground space on a cylinder with
 --      boundaries K, K′ = Σ_a n_a(K) n_a(K′)` is weylc's topological consistency check of
 --      ⟨χ_{𝒜(K)}, χ_{𝒜(K′)}⟩ extending BSW's half-plane setup.
---   3. Untwisted vs. twisted boundaries: the lattice gauge_model checks untwisted Sec. 4 boundaries (K, 1),
---      while Ribbon(G) `solve` recovers Sec. 5 cocycle-twisted boundaries (K, φ).
+--   3. The lattice checks concern (K, 1) in Sec. 4. Ribbon(G) solves four scalar equations from
+--      Li–Yang–Dong, Phys. Rev. B 113, 035150 (2026), Eqs. (83), (85), (86).
 --   4. Host environment: Lean 4 (`lake`) is absent on this host, so no `theorem` blocks are included;
 --      claims are verified via weylc's Rust normal-form typing rules (Basis::Rule), exact finite-group
 --      verification across all subgroups of ℤ₂, ℤ₂xℤ₂, S₃, D₄, and Ribbon(G) polynomial `solve`.
@@ -80,5 +80,5 @@ check  all claims for G = ℤ₂xℤ₂, K ∈ subgroups(ℤ₂xℤ₂)
 check  all claims for G = S₃, K ∈ subgroups(S₃)
 check  all claims for G = D₄, K ∈ subgroups(D₄)
 
--- Ribbon(G) Lagrangian boundary classification modulo G-conjugation (Secs. 4–5)
+-- Solve the four scalar Ribbon(G) consistency equations up to simultaneous G-conjugation.
 solve for a such that  a a = a,  a Ω = Ω,  S[a] = a,  T[a] = a   modulo G   for G ∈ {ℤ₂, ℤ₃, ℤ₄, ℤ₂xℤ₂, S₃}
