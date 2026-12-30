@@ -16,8 +16,9 @@
 --   - Relativistic magnetic-group contrast: RuO₂ [110] (m'm'm, Suppl. Sec. III, Fig. 4c),
 --     KRu₄O₈ [100] (2'/m', Suppl. Sec. IV, Fig. 5c), and [001] SOC-broken 2_{4/} 1_m 1_m 1_m (4'/m m' m).
 -- Scope notes:
---   - Trigonal/hexagonal Tab. I classes (-3m, 6/m, 6/mmm; P-6 and B-4) are omitted
---     because weylc's crystallographic PointGroup basis covers the 20 subgroups of Oh.
+--   - The 4 trigonal/hexagonal Tab. I classes (-3m, 6/m, 6/mmm; P-6 and B-4) are
+--     verified in companion file hexagonal_trigonal_altermagnetism.weyl, completing
+--     all 10 altermagnetic spin Laue groups of Table I.
 --   - arXiv:2105.05820v2 discusses Hall and spin-splitter transport qualitatively via
 --     citations; weylc derives the exact symmetry-allowed and forbidden magnetization
 --     and conductivity tensor components directly from the paper's spin/magnetic groups.

@@ -1,0 +1,32 @@
+-- A. H. MacDonald, S. M. Girvin, and D. Yoshioka, t/U expansion for the Hubbard model,
+-- Phys. Rev. B 37, 9753 (1988). https://doi.org/10.1103/PhysRevB.37.9753
+-- Symbolic-U specialization of Eq. (24) on a half-filled Hubbard dimer through O(t⁴):
+-- keeps the on-site interaction U symbolic and verifies J₂ = 4/U, J₄ = −16/U³, and
+-- the second spin moment T₄ = J₂² on the singly occupied manifold.
+model  Hubbard strong coupling: symbolic-U dimer expansion
+
+given  Λ : open chain of 2 sites
+given  c↑, c↓ : fermion on vertices(Λ)
+given  U : real
+given  t : small parameter
+given  𝒮 : spin rotations of (c↑, c↓)
+
+define H₀ ≔ U Σ_i c↑†_i c↑_i c↓†_i c↓_i
+define V ≔ −t Σ_i (c↑†_i c↑_{i+1} + c↑†_{i+1} c↑_i + c↓†_i c↓_{i+1} + c↓†_{i+1} c↓_i)
+define H ≔ H₀ + V
+
+claim  H : Hermitian
+claim  H : invariant under 𝒮
+
+expand H_eff ≔ SW of H around H₀ to O(t⁵)
+
+define M ≔ spin_manifold(H_eff, 2, U, 3)
+define J2 ≔ spin_dot(M, 1, 2)
+define J4 ≔ spin_dot(M, 1, 4)
+define T4 ≔ spin_moment(M, 2, 4)
+
+claim  J2 = 4 / U
+claim  J4 = −16 / U³
+claim  T4 = J2²
+
+compare H_eff with exact spectrum

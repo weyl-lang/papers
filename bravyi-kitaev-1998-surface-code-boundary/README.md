@@ -72,22 +72,8 @@ Bravyi and Kitaev (1998) describe boundary charge condensation qualitatively on 
 
 ## Verification
 
-All checks were run using the active debug compiler binary `/home/yizhou/weyl-lang/weyl/target/debug/weylc`:
-
-```bash
-WEYLC=/home/yizhou/weyl-lang/weyl/target/debug/weylc
-FILE=/home/yizhou/weyl-lang/papers/bravyi-kitaev-1998-surface-code-boundary/boundary_surface_code.weyl
-
-$WEYLC fmt --check "$FILE"
-$WEYLC check "$FILE"
-$WEYLC run "$FILE"
-```
-
-Observed output (all exit code `0`):
-
-```text
-ok: `/home/yizhou/weyl-lang/papers/bravyi-kitaev-1998-surface-code-boundary/boundary_surface_code.weyl` is canonically formatted
-ok: `/home/yizhou/weyl-lang/papers/bravyi-kitaev-1998-surface-code-boundary/boundary_surface_code.weyl` passed all static checks
-model: Bravyi-Kitaev surface code with x-boundary and z-boundary
-sir: 5 term template(s), 1 derive node(s)
+```sh
+weylc fmt --check boundary_surface_code.weyl
+weylc check boundary_surface_code.weyl
+weylc run boundary_surface_code.weyl
 ```

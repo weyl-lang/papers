@@ -1,0 +1,38 @@
+-- R. Coldea, S. M. Hayden, G. Aeppli, T. G. Perring, C. D. Frost, T. E. Mason,
+-- S.-W. Cheong, and Z. Fisk, Spin Waves and Electronic Interactions in La₂CuO₄,
+-- Phys. Rev. Lett. 86, 5377 (2001). https://arxiv.org/abs/cond-mat/0006384
+-- One-band half-filled square-lattice Hubbard model Eq. (2) expanded to fourth order
+-- in t/U (yielding the effective spin Hamiltonian Eq. (1) with J = 4 t²/U − 24 t⁴/U³,
+-- J′ = J″ = 4 t⁴/U³, and 4-spin cyclic ring exchange J_c = 80 t⁴/U³), converted to the
+-- linear spin-wave dispersion ω_Q = 2 Z_c √(A_Q² − B_Q²) with quantum renormalization
+-- factor Z_c = 1.18 (p. 2–3), and fitted against inelastic neutron scattering zone-boundary
+-- dispersion points at T = 10 K and T = 295 K (Fig. 2B & Fig. 3A).
+model  La₂CuO₄ spin waves and ring exchange from the square Hubbard model
+
+units  U = 1 eV
+given  Λ : square lattice on a torus (L by M)
+given  c↑, c↓ : fermion on vertices(Λ)
+given  U : energy
+given  t : small parameter
+given  𝒮 : spin rotations of (c↑, c↓)
+
+define H₀ ≔ U Σ_i c↑†_i c↑_i c↓†_i c↓_i
+define V ≔ −t Σ_⟨i,j⟩ (c↑†_i c↑_j + c↑†_j c↑_i + c↓†_i c↓_j + c↓†_j c↓_i)
+define H ≔ H₀ + V
+
+claim  H : Hermitian
+
+expand H_eff ≔ SW of H around H₀ to O(t⁵)
+expand H_nn ≔ SW of H around H₀ to O(t³)
+compare H_eff with exact spectrum
+
+define ω ≔ spin_wave_dispersion(H_eff, 118 / 100)
+define ω_nn ≔ spin_wave_dispersion(H_nn, 118 / 100)
+
+given  LCO_K10 : data from "la2cuo4_spin_wave_10k.dat" with columns kx in rlu, ky in rlu, E ± sigma in meV
+given  LCO_K295 : data from "la2cuo4_spin_wave_295k.dat" with columns kx in rlu, ky in rlu, E ± sigma in meV
+
+estimate (t, U) from ω with E of LCO_K10 by least squares
+estimate (t, U) from ω with E of LCO_K295 by least squares
+compare ω against ω_nn with E of LCO_K10 at U = 22 / 10
+compare ω with E of LCO_K10 at t = 3 / 10, U = 22 / 10 within 2σ

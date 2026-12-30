@@ -9,6 +9,7 @@
 
 - `paper.pdf` — Official `arXiv:2105.05820v2` full-text PDF (`7,303,976` bytes, 35 pages, `%PDF-1.5`).
 - `spin_groups_altermagnetism.weyl` — Weyl model encoding **14** spin and magnetic groups (**4** non-relativistic baseline phases, **7** `R_s^III` declarations covering all **6** orthogonal/cubic altermagnetic spin Laue classes from `Tab. I` and `Suppl. Eqs. (4)–(9)`, and **3** relativistic magnetic-group contrasts), Brillouin-zone irreps, TRIM little-group subductions, nodal planes/lines, and tensor selection rules.
+- `hexagonal_trigonal_altermagnetism.weyl` — Companion Weyl model in hexagonal lattice coordinates `(k_1, k_2, k_3)` encoding **6** trigonal/hexagonal spin groups (**1** trigonal `R_s^II` baseline for `G = -3` and **5** `R_s^III` declarations covering all **4** remaining trigonal/hexagonal `Tab. I` classes `P-6` and `B-4` from `Suppl. Eqs. (6), (8)`), Hamiltonian spin-group invariance, TRIM little-group subductions (`A`, `M`, `L`), nodal planes, and tensor selection rules. Together, the two files cover all **10/10** altermagnetic spin Laue groups of `Tab. I`.
 - `README.md` — This documentation.
 
 ## Physical Overview & Key Assumptions
@@ -22,6 +23,8 @@
 4. **Local Electric Crystal-Field Splitting vs. Relativistic Magnetic Groups**: The anisotropic local electric crystal field on sublattices related by `A` (e.g., `C₄z` in `KRu₄O₈` and `RuO₂`) produces large `k`-dependent spin splittings (~0.3–1 eV) with a `k`-independent spin quantization axis (`Main`, pp. 9–13; `Fig. 2`). By contrast, relativistic magnetic groups omit the decoupled opposite-spin-sublattice rotations (`Suppl. Sec. III–IV`, `Figs. 4–5`): for in-plane moments, `m'm'm` (`RuO₂` `[110]`, `Fig. 4c`) and `2'/m'` (`KRu₄O₈` `[100]`, `Fig. 5c`) contain no opposite-spin-sublattice elements and therefore permit net in-plane magnetization and anomalous Hall components (failing to distinguish antiparallel from parallel order), whereas the `[001]` SOC-broken Néel group `4'/m m' m` of `2_{4/} 1_m 1_m 1_m` retains `𝒯 C₄z` and forbids `M_z` and `σ_[xy]`.
 
 ## Paper-to-Weyl Mapping Table
+
+### Orthogonal and Cubic Classes (`spin_groups_altermagnetism.weyl`)
 
 | Paper Reference (`arXiv:2105.05820v2`) | Physics Content | Declarations & Claims in `spin_groups_altermagnetism.weyl` |
 |---|---|---|
@@ -39,31 +42,35 @@
 | `Suppl. Sec. IV`, `Fig. 5c` | Relativistic magnetic group `2'/m'` of `KRu₄O₈` (`[100]` moments) | `𝒢krusoc` (`Mkrusoc_z = 0`, `Mkrusoc_x : allowed`, `Mkrusoc_y : allowed`, `σkrusoc_[xy] = 0`, `σkrusoc_[xz] : allowed`, `σkrusoc_[yz] : allowed`) |
 | SOC-broken `2_{4/} 1_m 1_m 1_m` (`[001]` Néel contrast) | Relativistic `[001]` Néel magnetic group `4'/m m' m` (`RuO₂`-setting `4'/m m m'`) | `𝒢neel` (`Mneel_x = Mneel_y = Mneel_z = 0`, `σneel_[xy] = σneel_[xz] = σneel_[yz] = 0`) |
 
+### Trigonal and Hexagonal Classes (`hexagonal_trigonal_altermagnetism.weyl`)
+
+| Paper Reference (`arXiv:2105.05820v2`) | Physics Content | Declarations & Claims in `hexagonal_trigonal_altermagnetism.weyl` |
+|---|---|---|
+| `Main` p. 7, `Suppl. Sec. I` (pp. 20–21) | Trigonal `R_s^II` obstruction for `G = -3` (unique order-3 halving subgroup `H = 3` excludes `𝒫`) | `𝒢m3` (`[E ‖ 3]`, `[C₂⊥ ‖ 𝒫]`), `Mm3_z = 0`, `σm3_[xy] = 0`, vanishing rank-2 `σm3ˢ` |
+| `Tab. I`, `Suppl. Eq. (6)` | `P-6` ($W=6$, planar $i$-wave): `G = 6/mmm`, `R_s^III = 1_{6/} 1_m 2_m 2_m` (`H = 6/m`, `A = C₂x`) | `𝒢p6`, `Hp6 : Hermitian, invariant under 𝒢p6, conserves N and Sᶻ`, `Δp6 : A₂g of 6/mmm`, `A₂g at A`, `B₁g at M, L`, nodal `k_1 = 0`, `k_2 = 0`, `k_1 = ± k_2`, `Mp6_z = 0`, isotropic `σp6_xx`, `σp6_zz : allowed`, vanishing rank-2 `σp6ˢ` |
+| `Tab. I`, `Suppl. Eq. (8)` | `B-4` ($W=4$, trigonal bulk $g$-wave): `G = -3m` (`-3m1`), `R_s^III = 1_{-3} 2_m` (`H = -3`, `A = C₂x`; `CoF₃`, `FeF₃`, `Fe₂O₃`) | `𝒢t3`, `Ht3 : Hermitian, invariant under 𝒢t3, conserves N and Sᶻ`, `Δb4 : A₂g of −3m1`, `A₂g at A`, `Bg at M, L`, nodal `k_1 = 0`, `k_2 = 0`, `k_1 = −k_2`, `k_3 = 0, π/a`, `Mt3_z = 0`, vanishing rank-2 `σt3ˢ` |
+| `Tab. I`, `Suppl. Eq. (8)` | `B-4` ($W=4$, hexagonal bulk $g$-wave): `G = 6/m`, `R_s^III = 2_{6/} 2_m` (`H = -3`, `A = C₆z`) | `𝒢h6m`, `Hh6m` & `Hh6mr : invariant under 𝒢h6m`, `Δb4` & `Δb4r : Bg of 6/m`, `Bg at A, M, L`, nodal `k_3 = 0, π/a`, `Mh6m_z = 0`, vanishing rank-2 `σh6mˢ` |
+| `Tab. I`, `Suppl. Eq. (8)` | `B-4` ($W=4$, hexagonal bulk $g$-wave): `G = 6/mmm`, `R_s^III = 2_{6/} 2_m 2_m 1_m` (`H = -3m`, `A = C₆z`; `CrSb`, `MnTe`, `VNb₃S₆`), in both `H = -31m` and `H = -3m1` settings | `𝒢h6` (`H = -31m`, `Hh6`, `Δb4 : B₂g of 6/mmm`, `B₂g at A, M, L`) and `𝒢h6r` (`H = -3m1`, `Hh6r`, `Δb4r : B₁g of 6/mmm`, `B₁g at A`, `B₃g at M, L`), `M_z = 0`, basal-isotropic charge conductivity, vanishing rank-2 `σˢ` |
+
 ## Scope & Modeling Notes
 
-1. **Modeled Group Count (`14` Groups Total; `6/10` `Tab. I` Classes Verified)**: `spin_groups_altermagnetism.weyl` instantiates **14** spin/magnetic groups in total: **4** non-relativistic baseline groups (`𝒢nm`, `𝒢fm`, `𝒢afm`, `𝒢pt`), **7** `R_s^III` altermagnetic declarations (`𝒢o`, `𝒢kru`, `𝒢d`, `𝒢dxy`, `𝒢g`, `𝒢b`, `𝒢i`) covering all **6** orthogonal/cubic `R_s^III` classes in `Tab. I` (`mmm`, `4/m`, `4/mmm` $d$-wave in two axis settings, `4/mmm` $g$-wave, `2/m`, `m3m`/`Oh`), and **3** relativistic magnetic-group contrasts (`𝒢ru`, `𝒢krusoc`, `𝒢neel`). Because `weylc`'s crystallographic `PointGroup` engine uses signed integer permutation matrices covering the 20 subgroups of `Oh` (`m-3m`), the 4 trigonal/hexagonal `Tab. I` classes (`-3m`, `6/m`, `6/mmm` in `P-6` and `B-4`, such as `CrSb`, `MnTe`, `VNb₃S₆`, and `Fe₂O₃`) lie outside `weylc`'s `PointGroup` basis and are not instantiated in `.weyl`.
-2. **Axis Conventions (`La₂CuO₄`, `CuF₂`, and `[001]` `4'/m m' m`)**:
-   - In Section 2a (`𝒢o`, `2_m 2_m 1_m`), `H = 2/m` (standard `z`-principal axis in `weylc`) and `A = C₂x` follow `Tab. I` (p. 17) literally; `Main` p. 14 writes `[C₂ ‖ C₂y]` and `Suppl. Sec. V / Fig. 8` (p. 30) writes `[C₂ ‖ C₂z t]` with a `k_z = 0` nodal plane, which are equivalent orthorhombic axis permutations.
-   - In Section 4 (`𝒢b`, `2_{2/} 2_m`), `k_z = 0` is the symmetry-protected nodal plane enforced by `[C₂⊥ ‖ m_z]` (alongside the `[C₂⊥ ‖ C₂z]` nodal line `k_x = k_y = 0`), whereas `k_x = 0` is an additional nodal plane of the specific `Suppl. Eq. (7)` `k_z k_x` harmonic `Δb2(k)`; both `σbˢ_xz` and `σbˢ_yz` are symmetry-allowed.
-   - In Section 6c (`𝒢neel`), `[𝒯_s C₄z ‖ 𝒯_r C₄z], [E ‖ 𝒫], [C₂x ‖ C₂x]` models the `[001]` Néel SOC-broken phase of `RuO₂` (`𝒢dxy`, `4'/m m m'`, equivalent up to a 45° in-plane rotation to `4'/m m' m` for `𝒢d` where `[C₂xy ‖ C₂xy]` replaces `[C₂x ‖ C₂x]`); in both settings `𝒯 C₄z` forbids `M_z` and `σ_[xy]`.
-3. **Conductivity & Hall Selection Rules**: `arXiv:2105.05820v2` discusses anomalous/crystal Hall effects and electrical spin-splitter currents qualitatively via literature citations (`Main` p. 4, `Discussion` pp. 14–15) without writing explicit Kubo/Boltzmann tensor formulas in the text. Here `weylc` derives the exact symmetry-allowed and symmetry-forbidden magnetization and charge/spin conductivity tensor components directly from the paper's spin and magnetic groups.
+1. **Complete `10/10` `Tab. I` Coverage (`20` Groups Total Across Both Files)**: `spin_groups_altermagnetism.weyl` instantiates **14** orthogonal/cubic spin and magnetic groups (**4** non-relativistic baselines, **7** `R_s^III` declarations covering all **6** orthogonal/cubic `Tab. I` classes, and **3** relativistic magnetic-group contrasts). `hexagonal_trigonal_altermagnetism.weyl` instantiates **6** trigonal/hexagonal spin groups (**1** trigonal `R_s^II` baseline and **5** `R_s^III` declarations covering all **4** trigonal/hexagonal `Tab. I` classes: `P-6` in `6/mmm`, `B-4` in `-3m`, `6/m`, and `6/mmm` in both 30°-rotated settings). All **10** altermagnetic spin Laue groups of `Tab. I` are thus verified directly in `weylc`.
+2. **Axis Conventions (`La₂CuO₄`, `CuF₂`, `[001]` `4'/m m' m`, and Hexagonal Lattice Coordinates)**:
+   - In `spin_groups_altermagnetism.weyl` Section 2a (`𝒢o`, `2_m 2_m 1_m`), `H = 2/m` (standard `z`-principal axis in `weylc`) and `A = C₂x` follow `Tab. I` (p. 17) literally; `Main` p. 14 writes `[C₂ ‖ C₂y]` and `Suppl. Sec. V / Fig. 8` (p. 30) writes `[C₂ ‖ C₂z t]` with a `k_z = 0` nodal plane, which are equivalent orthorhombic axis permutations.
+   - In `spin_groups_altermagnetism.weyl` Section 4 (`𝒢b`, `2_{2/} 2_m`), `k_z = 0` is the symmetry-protected nodal plane enforced by `[C₂⊥ ‖ m_z]` (alongside the `[C₂⊥ ‖ C₂z]` nodal line `k_x = k_y = 0`), whereas `k_x = 0` is an additional nodal plane of the specific `Suppl. Eq. (7)` `k_z k_x` harmonic `Δb2(k)`; both `σbˢ_xz` and `σbˢ_yz` are symmetry-allowed.
+   - In `spin_groups_altermagnetism.weyl` Section 6c (`𝒢neel`), `[𝒯_s C₄z ‖ 𝒯_r C₄z], [E ‖ 𝒫], [C₂x ‖ C₂x]` models the `[001]` Néel SOC-broken phase of `RuO₂` (`𝒢dxy`, `4'/m m m'`, equivalent up to a 45° in-plane rotation to `4'/m m' m` for `𝒢d` where `[C₂xy ‖ C₂xy]` replaces `[C₂x ‖ C₂x]`); in both settings `𝒯 C₄z` forbids `M_z` and `σ_[xy]`.
+   - In `hexagonal_trigonal_altermagnetism.weyl`, harmonics are written in hexagonal lattice coordinates `k_i = k · a_i` (`|a₁| = |a₂| = a`, `∠(a₁, a₂) = 120°`, `a₁ ∥ x`, `a₃ = c ⊥ (a₁, a₂)`). At small `k`, `Δb4(k) = t_b4 sin(k_3 a)(sin(k_1 a) + sin(k_2 a) − sin(k_1 a + k_2 a))` reduces to `−(t_b4 a⁴ / 8) k_z k_x (k_x² − 3 k_y²)` (`Suppl. Eq. (8)`), and `Δp6(k)` reduces to `−(3√3 t_p6 a⁶ / 32) k_x k_y (3 k_x² − k_y²)(3 k_y² − k_x²)` (`Suppl. Eq. (6)`).
+3. **Conductivity & Hall Selection Rules**: `arXiv:2105.05820v2` discusses anomalous/crystal Hall effects and electrical spin-splitter currents qualitatively via literature citations (`Main` p. 4, `Discussion` pp. 14–15) without writing explicit Kubo/Boltzmann tensor formulas in the text. Here `weylc` derives the exact symmetry-allowed and symmetry-forbidden magnetization and charge/spin conductivity tensor components directly from the paper's spin and magnetic groups, confirming in particular that all rank-2 linear spin conductivities vanish in higher-harmonic `g`-wave (`P-4`, `B-4`) and `i`-wave (`P-6`, `B-6`) classes.
 4. **Numbering Quirk in `arXiv:2105.05820v2`**: In the downloaded PDF, `Altermagnetism.tex` reuses a LaTeX label across Main `Eq. (1)` (p. 7) and Supplementary `Eq. (3)` (p. 20), so the prose on pp. 7 and 10 prints `"Eq. (3)"` when referencing `Eq. (1)`. Similarly, Supplementary figures `Fig. S1–S5` render with captions `Fig. 4–8` (pp. 24, 26, 28, 29, 30) while the prose refers to `"Supplementary Fig. S4–S8"`.
 
 ## Verification
 
-Verified with the active compiler binary `/home/yizhou/weyl-lang/weyl/target/debug/weylc`:
+```sh
+weylc fmt --check spin_groups_altermagnetism.weyl
+weylc check spin_groups_altermagnetism.weyl
+weylc run spin_groups_altermagnetism.weyl
 
-```bash
-/home/yizhou/weyl-lang/weyl/target/debug/weylc fmt --check /home/yizhou/weyl-lang/papers/smejkal-sinova-jungwirth-2022-altermagnetism/spin_groups_altermagnetism.weyl
-/home/yizhou/weyl-lang/weyl/target/debug/weylc check /home/yizhou/weyl-lang/papers/smejkal-sinova-jungwirth-2022-altermagnetism/spin_groups_altermagnetism.weyl
-/home/yizhou/weyl-lang/weyl/target/debug/weylc run /home/yizhou/weyl-lang/papers/smejkal-sinova-jungwirth-2022-altermagnetism/spin_groups_altermagnetism.weyl
-```
-
-Observed output (all three commands exited with code `0`):
-
-```text
-ok: `/home/yizhou/weyl-lang/papers/smejkal-sinova-jungwirth-2022-altermagnetism/spin_groups_altermagnetism.weyl` is canonically formatted
-ok: `/home/yizhou/weyl-lang/papers/smejkal-sinova-jungwirth-2022-altermagnetism/spin_groups_altermagnetism.weyl` passed all static checks
-model: Spin-group classification of non-relativistic collinear magnetism and altermagnetism
-sir: 0 term template(s), 1 derive node(s)
+weylc fmt --check hexagonal_trigonal_altermagnetism.weyl
+weylc check hexagonal_trigonal_altermagnetism.weyl
+weylc run hexagonal_trigonal_altermagnetism.weyl
 ```

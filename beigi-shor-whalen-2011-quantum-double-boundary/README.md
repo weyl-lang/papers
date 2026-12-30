@@ -114,25 +114,15 @@ In BSW (2011), $D_4$ (order 8) appears in Appendix B.3 as the centralizer $Z(a) 
 
 ## Verification
 
-All checks were run with the active debug compiler binary `/home/yizhou/weyl-lang/weyl/target/debug/weylc`:
+Run from this directory (note that `check` and `run` take ~49 s due to exact checks over all 10 subgroups and 100 cylinder pairs of $D_4$):
 
-```bash
-WEYLC=/home/yizhou/weyl-lang/weyl/target/debug/weylc
-FILE=/home/yizhou/weyl-lang/papers/beigi-shor-whalen-2011-quantum-double-boundary/boundary_condensation.weyl
-
-$WEYLC fmt --check "$FILE"
-$WEYLC check "$FILE"
-$WEYLC run "$FILE"
+```sh
+weylc fmt --check boundary_condensation.weyl
+weylc check boundary_condensation.weyl
+weylc run boundary_condensation.weyl
 ```
 
-Observed output (all exit code `0`; `check` and `run` each complete in ~49 s due to exact checks over all 10 subgroups and 100 cylinder pairs of $D_4$):
-
-```text
-ok: `/home/yizhou/weyl-lang/papers/beigi-shor-whalen-2011-quantum-double-boundary/boundary_condensation.weyl` is canonically formatted
-ok: `/home/yizhou/weyl-lang/papers/beigi-shor-whalen-2011-quantum-double-boundary/boundary_condensation.weyl` passed all static checks
-```
-
-Excerpts from `$WEYLC run "$FILE"` (exit code `0`, all 23 claims and all 5 `solve` groups complete):
+Excerpts from `weylc run boundary_condensation.weyl` (exit code `0`, all 23 claims and all 5 `solve` groups complete):
 
 ```text
 claim 1: g ↦ A_v^g : representation of G

@@ -1,0 +1,41 @@
+-- A. H. MacDonald, S. M. Girvin, and D. Yoshioka, t/U expansion for the Hubbard model,
+-- Phys. Rev. B 37, 9753 (1988). https://doi.org/10.1103/PhysRevB.37.9753
+-- 2D square-lattice specialization of Eq. (24) through fourth order in t/U (at U = 1).
+-- Counting each bond and elementary plaquette once in spin-1/2 operators S_i = σ_i / 2:
+--   J₁ = 4 t²/U − 24 t⁴/U³ (dimer −16 plus −4 from each of 2 adjacent plaquettes),
+--   J₂ = 4 t⁴/U³ (two length-2 paths +8 minus 1 plaquette −4),
+--   J₃ = 4 t⁴/U³ (one length-2 path),
+--   J_c = 80 t⁴/U³ for (S₁·S₂)(S₃·S₄) + (S₁·S₄)(S₂·S₃) − (S₁·S₃)(S₂·S₄),
+-- the 4-spin cyclic exchange that lifts valence-bond degeneracies in Eqs. (25')–(26').
+model  Hubbard strong coupling: 2D square-lattice exchange and ring exchange
+
+units  U = 1
+given  Λ : square lattice on a torus (L by M)
+given  c↑, c↓ : fermion on vertices(Λ)
+given  U : energy
+given  t : small parameter
+given  𝒮 : spin rotations of (c↑, c↓)
+
+define H₀ ≔ U Σ_i c↑†_i c↑_i c↓†_i c↓_i
+define V ≔ −t Σ_⟨i,j⟩ (c↑†_i c↑_j + c↑†_j c↑_i + c↓†_i c↓_j + c↓†_j c↓_i)
+define H ≔ H₀ + V
+
+claim  H : Hermitian
+
+expand H_eff ≔ SW of H around H₀ to O(t⁵)
+
+define J1_t2 ≔ spin_exchange(H_eff, 0, 0, 1, 0, 2)
+define J1_t4 ≔ spin_exchange(H_eff, 0, 0, 1, 0, 4)
+define J2_t4 ≔ spin_exchange(H_eff, 0, 0, 1, 1, 4)
+define J3_t4 ≔ spin_exchange(H_eff, 0, 0, 2, 0, 4)
+define K_side ≔ ring_exchange(H_eff, 0, 0, 1, 0, 1, 1, 0, 1, 4)
+define K_diag ≔ ring_exchange(H_eff, 0, 0, 1, 1, 1, 0, 0, 1, 4)
+
+claim  J1_t2 = 4
+claim  J1_t4 = −24
+claim  J2_t4 = 4
+claim  J3_t4 = 4
+claim  K_side = 80
+claim  K_diag = −80
+
+compare H_eff with exact spectrum

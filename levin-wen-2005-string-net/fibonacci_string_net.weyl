@@ -1,0 +1,19 @@
+-- M. A. Levin and X.-G. Wen, String-net condensation: A physical mechanism for
+-- topological phases, Phys. Rev. B 71, 045110 (2005).
+-- https://arxiv.org/abs/cond-mat/0404617
+-- Native honeycomb string-net Hamiltonian H = −Σ_I Q_I − Σ_p B_p (Sec. III–IV,
+-- Eq. (10), and Sec. VI B, Eqs. (48)–(50)) for the Fibonacci fusion category
+-- (simple objects {1, τ} with τ ⊗ τ = 1 ⊕ τ, quantum dimension d_τ = φ = (1 + √5)/2).
+-- On the 2×2 honeycomb torus, all vertex and plaquette terms commute pairwise and
+-- yield a 4-fold topological ground-state degeneracy matching the 4 simple anyons
+-- {1, τ, τ̄, ττ̄} of the doubled Fibonacci topological order Z(Fib).
+model  Levin-Wen Fibonacci string-net model on the honeycomb torus
+
+given  𝒞 : fusion category Fibonacci
+given  Λ : honeycomb lattice on a torus (circumference 2, height 2)
+given  q : StringNet<𝒞> on edges(Λ)
+define H ≔ LevinWen(𝒞, Λ)
+
+claim  H : Hermitian
+claim  all terms of H commute
+claim  dim ground space of H = 4
