@@ -1,0 +1,37 @@
+-- C. J. Hamer, Finite-Size Scaling in the Transverse Ising Model on a Square Lattice,
+-- J. Phys. A: Math. Gen. 33, 6683 (2000). https://arxiv.org/abs/cond-mat/0007063
+-- (See also J. Oitmaa, C. J. Hamer, and W.-H. Zheng, J. Phys. A 24, 2863 (1991);
+-- H.-X. He, C. J. Hamer, and J. Oitmaa, J. Phys. A 23, 1775 (1990).)
+--
+-- Transverse-field Ising model on the 2D square lattice Eq. (2.1) (p. 3):
+--   H = Σ_i (1 − σᶻ_i) − x Σ_{⟨i,j⟩} σˣ_i σˣ_j
+-- (here written up to the constant shift +L·M with units h = 1 so the bare x = 0
+-- spin-flip gap is Δ(0) = 2, matching Table II p. 16).
+-- Because the (2+1)D Ising universality class is non-integrable, the critical coupling
+-- x_c and correlation-length exponent zν = ν cannot be solved analytically:
+-- high-field linked-cluster pCUT expansion to order 8 in x yields exact rational
+-- series for the ground-state energy density e₀(x), one-quasiparticle dispersion
+-- ω(k), and mass gap Δ(x) = ω(0), and dlog-Padé extrapolation locates the 3D Ising
+-- quantum critical point x_c ≈ 0.3284 and exponent zν ≈ 0.630 (cf. Hamer Eq. (3.5)
+-- x_c = 0.32841(2), Table V p. 17: ν = 0.629(1) from FSS and x_c = 0.32851(8),
+-- ν = 0.637(4) from He et al. 1990 high-temperature series).
+model  Square-lattice 2D transverse-field Ising model: pCUT gap series and 3D Ising criticality
+
+units  h = 1
+given  Λ : square lattice on a torus (L by M)
+given  σ : qubit on vertices(Λ)
+given  h : energy
+given  x : small parameter
+
+define H₀ ≔ −h Σ_{i ∈ vertices(Λ)} σᶻ_i
+define V  ≔ −x Σ_⟨i,j⟩ σˣ_i σˣ_j
+define H  ≔ H₀ + V
+
+claim  H : Hermitian
+
+expand H_eff ≔ pCUT of H around H₀ to total order 8 in (x)
+
+define e₀   ≔ ⟨vac| H_eff |vac⟩ / (L M)
+define ω(k) ≔ one-particle dispersion of H_eff
+define Δ    ≔ ω(0)
+estimate (x_c, zν) from Δ by dlog-Padé in x

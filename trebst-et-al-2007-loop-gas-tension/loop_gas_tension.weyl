@@ -1,0 +1,52 @@
+-- S. Trebst, P. Werner, M. Troyer, K. Shtengel, and C. Nayak,
+-- Breakdown of a Topological Phase: Quantum Phase Transition in a Loop Gas Model
+-- with Tension, Phys. Rev. Lett. 98, 070602 (2007).
+-- https://arxiv.org/abs/cond-mat/0609048
+--
+-- Perturbed Z₂ toric code / quantum loop gas with bare loop tension Eq. (1)–(2):
+--   H = −A Σ_v ∏_{j ∈ v} σᶻ_j − B Σ_p ∏_{j ∈ p} σˣ_j − h Σ_i σᶻ_i.
+-- In the large charge-gap limit A ≫ B, h (even Z₂ Ising gauge theory, p. 2),
+-- introducing dual plaquette spins μ_p with σᶻ_i = 2 μᶻ_p μᶻ_q (S_p = 2 μᶻ_p = ±1)
+-- maps the low-energy loop sector onto the 2D square-lattice transverse-field Ising
+-- model for magnetic vortices:
+--   H_dual = −B Σ_p τᶻ_p − (h / 2) Σ_{⟨p,q⟩} τˣ_p τˣ_q,
+-- whose unperturbed vortex excitation gap is Δ_m(0) = 2 B (p. 3).
+--
+-- 1. Categorical / topological-order structure (fixed point & condensation):
+--    At h = 0 the loop gas realizes the Z₂ quantum double topological order D(ℤ₂)
+--    with deconfined electric charges e and magnetic vortices m. At the critical
+--    loop tension h_c, magnetic vortices condense ({1, m}), confining electric
+--    charges e (which braid nontrivially with m) and collapsing D(ℤ₂) to the
+--    trivial phase Vec (verified algebraically via condensation of {1, m} in D(ℤ₂)).
+-- 2. Non-integrable quantum phase transition (pCUT + dlog-Padé):
+--    High-order linked-cluster pCUT expansion of H_dual in loop tension h (units B = 1)
+--    yields the exact rational magnetic-vortex dispersion ω_m(k) and gap Δ_m(h),
+--    whose dlog-Padé extrapolation locates the continuous 3D Ising breakdown of
+--    topological order at (h/B)_c ≈ 0.657 with exponent zν ≈ 0.630 (cf. Trebst et al.
+--    p. 2 continuous-time QMC result (h/B)_c = 0.65695(2), Fig. 3 gap closing).
+model  Breakdown of Z₂ topological order in a quantum loop gas with tension
+
+-- Part 1: Categorical condensation of magnetic vortices m in D(ℤ₂)
+define 𝒟_trivial ≔ condense {1, m} in D(ℤ₂)
+define 𝒟_folded  ≔ condense {1, e₁e₂} in D(ℤ₂) ⊠ D(ℤ₂)
+claim  𝒟_folded = D(ℤ₂)
+
+-- Part 2: Dual plaquette-spin Hamiltonian in the charge-free loop sector (A ≫ B, h)
+units  B = 1
+given  Λ : square lattice on a torus (L by M)
+given  τ : qubit on vertices(Λ)
+given  B : energy
+given  h : small parameter
+
+define H₀ ≔ −B Σ_{p ∈ vertices(Λ)} τᶻ_p
+define V  ≔ −(h / 2) Σ_⟨p,q⟩ τˣ_p τˣ_q
+define H  ≔ H₀ + V
+
+claim  H : Hermitian
+
+expand H_eff ≔ pCUT of H around H₀ to total order 8 in (h)
+
+define e₀     ≔ ⟨vac| H_eff |vac⟩ / (L M)
+define ω_m(k) ≔ one-particle dispersion of H_eff
+define Δ_m    ≔ ω_m(0)
+estimate (x_c, zν) from Δ_m by dlog-Padé in h

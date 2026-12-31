@@ -1,0 +1,45 @@
+-- M. Guarise, B. Dalla Piazza, M. Moretti Sala, G. Ghiringhelli, L. Braicovich,
+-- H. Berger, J. N. Hancock, D. van der Marel, T. Schmitt, V. N. Strocov,
+-- L. J. P. Ament, J. van den Brink, P.-H. Lin, P. Xu, H. M. Rønnow, and M. Grioni,
+-- Measurement of Magnetic Excitations in the Two-Dimensional Antiferromagnetic
+-- Sr₂CuO₂Cl₂ Insulator Using Resonant X-Ray Scattering: Evidence for Extended
+-- Interactions, Phys. Rev. Lett. 105, 157006 (2010). https://arxiv.org/abs/1004.2441
+--
+-- One-band half-filled square-lattice Hubbard model expanded via linked-cluster
+-- Schrieffer-Wolff to 4th order in t/U (generating J₁, J₂ = J₃, and 4-spin cyclic
+-- ring exchange J_c) vs. 2nd-order nearest-neighbor Heisenberg model, converted to
+-- the linear spin-wave dispersion ω(k) with Z_c = 1.18 (p. 3), and fitted against
+-- the 54 Cu L₃ RIXS magnon energies extracted from Fig. 3(a) along (π,0)–(0,0)–(π/2,π/2)–(π,π).
+-- Demonstrates both empirical results of p. 3:
+--   1. The 70 meV zone-boundary dispersion (310 meV at (π,0) vs. 240 meV at (π/2,π/2))
+--      decisively excludes the pure NN Heisenberg model (ω_nn).
+--   2. Fitting the NN-only 4th-order Hubbard model drives the Coulomb repulsion to
+--      an unphysically low U ≈ 1.59 eV (t ≈ 0.261 eV), proving that extended further-
+--      neighbor hoppings t′ and t″ are required to stay consistent with U ≈ 3.5 eV.
+model  Sr₂CuO₂Cl₂ RIXS spin-wave dispersion and breakdown of the NN-only Hubbard model
+
+units  U = 1 eV
+given  Λ : square lattice on a torus (L by M)
+given  c↑, c↓ : fermion on vertices(Λ)
+given  U : energy
+given  t : small parameter
+given  𝒮 : spin rotations of (c↑, c↓)
+
+define H₀ ≔ U Σ_i c↑†_i c↑_i c↓†_i c↓_i
+define V  ≔ −t Σ_⟨i,j⟩ (c↑†_i c↑_j + c↑†_j c↑_i + c↓†_i c↓_j + c↓†_j c↓_i)
+define H  ≔ H₀ + V
+
+claim  H : Hermitian
+
+expand H_eff ≔ SW of H around H₀ to O(t⁵)
+expand H_nn  ≔ SW of H around H₀ to O(t³)
+compare H_eff with exact spectrum
+
+define ω    ≔ spin_wave_dispersion(H_eff, 118 / 100)
+define ω_nn ≔ spin_wave_dispersion(H_nn, 118 / 100)
+
+given  SCOC_RIXS : data from "sr2cuo2cl2_rixs.dat" with columns kx in rlu, ky in rlu, E ± sigma in meV
+
+estimate (t, U) from ω with E of SCOC_RIXS by least squares
+compare ω against ω_nn with E of SCOC_RIXS at U = 159 / 100
+compare ω with E of SCOC_RIXS at t = 261 / 1000, U = 159 / 100 within 2σ

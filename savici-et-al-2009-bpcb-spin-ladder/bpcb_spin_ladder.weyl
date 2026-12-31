@@ -1,0 +1,49 @@
+-- A. T. Savici, G. E. Granroth, C. L. Broholm, D. M. Pajerowski, C. M. Brown,
+-- D. R. Talham, M. W. Meisel, K. P. Schmidt, G. S. Uhrig, and S. E. Nagler,
+-- Neutron scattering evidence for isolated spin-1/2 ladders in (C₅D₁₂N)₂CuBr₄,
+-- Phys. Rev. B 80, 094411 (2009). https://arxiv.org/abs/0902.0599
+--
+-- Strong-coupling rung-dimer Schrieffer-Wolff expansion of the two-leg S = 1/2
+-- Heisenberg spin ladder Eq. (1) (J_F = J_F' = J' = J'' = 0):
+--   H = J_perp Σ_i S_{i,1}·S_{i,2} + α J_perp Σ_i (S_{i,1}·S_{i+1,1} + S_{i,2}·S_{i+1,2}),
+-- deriving the dimensionless triplon dispersion E(k)/J_perp = Σ_m a_m(α) cos(m k)
+-- (Eqs. (4)–(5), p. 5) to 3rd order in α = J_par / J_perp (matching the order used in
+-- Savici et al. p. 6) and to 1st order (strong-coupling baseline Δ/J_perp = 1 − α,
+-- W/J_perp = 2 α), together with the single-triplon structure factor of the rung
+-- antisymmetric operator M = Σ_i (σᶻ_i − τᶻ_i), exact finite-ladder spectrum
+-- verification, and least-squares fit of α = J_par / J_perp against the BPCB
+-- inelastic neutron scattering dispersion observables (Δ = 0.85 ± 0.01 meV,
+-- W = 0.62 ± 0.03 meV, J_perp = 1.09 ± 0.01 meV, Table I p. 7: α = 0.272 ± 0.002).
+model  Two-leg S = 1/2 Heisenberg spin ladder in (C₅D₁₂N)₂CuBr₄ (BPCB)
+
+units  J_perp = 1
+given  Λ : periodic chain of L sites
+given  σ, τ : spin-1/2 on vertices(Λ)
+given  J_perp : energy
+given  α : small parameter
+
+define H₀ ≔ (J_perp / 4) Σ_i (σˣ_i τˣ_i + σʸ_i τʸ_i + σᶻ_i τᶻ_i)
+define V  ≔ (α / 4) Σ_i (σˣ_i σˣ_{i+1} + σʸ_i σʸ_{i+1} + σᶻ_i σᶻ_{i+1} + τˣ_i τˣ_{i+1} + τʸ_i τʸ_{i+1} + τᶻ_i τᶻ_{i+1})
+define H  ≔ H₀ + V
+define M  ≔ Σ_i (σᶻ_i − τᶻ_i)
+
+claim  H : Hermitian
+
+expand H_eff ≔ SW of H around H₀ to total order 3 in (α)
+expand H_lo  ≔ SW of H around H₀ to total order 1 in (α)
+compare H_eff with exact spectrum
+
+define e₀      ≔ ⟨vac| H_eff |vac⟩ / L
+define ω(k)    ≔ one-particle dispersion of H_eff
+define ω_lo(k) ≔ one-particle dispersion of H_lo
+define Δ       ≔ ω(π)
+define E_top   ≔ ω(0)
+define W       ≔ ω(0) − ω(π)
+define S(q)    ≔ structure factor of M in H_eff
+define S_pi    ≔ S(π)
+
+given  BPCB_INS : data from "bpcb_ins_dispersion.dat" with columns k in rlu, E ± sigma
+
+estimate (α) from ω with E of BPCB_INS by least squares
+compare ω against ω_lo with E of BPCB_INS
+compare ω with E of BPCB_INS at α = 272 / 1000 within 2σ

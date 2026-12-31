@@ -1,0 +1,26 @@
+-- H.-Y. Yang, A. M. Läuchli, F. Mila, and K. P. Schmidt,
+-- Effective Spin Model for the Spin-Liquid Phase of the Hubbard Model on the
+-- Triangular Lattice, Phys. Rev. Lett. 105, 267204 (2010).
+-- https://arxiv.org/abs/1006.5649
+--
+-- Exact-diagonalization benchmark of the 4th-order strong-coupling effective spin
+-- Hamiltonian against the half-filled Hubbard model Eq. (1) on the elementary
+-- 2×2 open triangular diamond plaquette (the minimal cluster hosting both 2-spin
+-- exchange J_{1,0} and 4-spin diamond ring-exchange couplings J^{4sp}_{para} and
+-- J^{4sp}_{diag} in Fig. 1, cf. finite-cluster ED comparison in Figs. 2–3, p. 2–3).
+model  Triangular Hubbard diamond plaquette: 4th-order SW effective spin model vs. exact spectrum
+
+units  U = 1
+given  Λ : open triangular cluster of 2×2 sites
+given  c↑, c↓ : fermion on vertices(Λ)
+given  U : energy
+given  t : small parameter
+
+define H₀ ≔ U Σ_i c↑†_i c↑_i c↓†_i c↓_i
+define V  ≔ −t Σ_⟨i,j⟩ (c↑†_i c↑_j + c↑†_j c↑_i + c↓†_i c↓_j + c↓†_j c↓_i)
+define H  ≔ H₀ + V
+
+claim  H : Hermitian
+
+expand H_eff ≔ SW of H around H₀ to O(t⁵)
+compare H_eff with exact spectrum

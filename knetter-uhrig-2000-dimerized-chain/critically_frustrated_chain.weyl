@@ -1,0 +1,31 @@
+-- C. Knetter and G. S. Uhrig, Perturbation Theory by Flow Equations: Dimerized and
+-- Frustrated S = 1/2 Chain, Eur. Phys. J. B 13, 209 (2000).
+-- https://arxiv.org/abs/cond-mat/9906243
+--
+-- Critically frustrated dimerized S = 1/2 chain Eqs. (4)–(6) at α = α_c ≈ 0.241167
+-- (Sec. IV.B, p. 11): at the critical next-nearest-neighbor frustration where the
+-- marginal umklapp operator vanishes, the multiplicative logarithmic corrections
+-- disappear and bare dlog-Padé extrapolation of the triplet gap Δ(λ) recovers the
+-- Cross-Fisher exponent zν = 2/3 cleanly (paper reports γ = 0.65 within 3% of 2/3).
+model  Critically frustrated dimerized S = 1/2 chain: logarithmic-free dlog-Padé criticality
+
+units  J = 1
+given  Λ : periodic chain of L sites
+given  σ, τ : spin-1/2 on vertices(Λ)
+given  J : energy
+given  λ : small parameter
+
+define H₀    ≔ (J / 4) Σ_i (σˣ_i τˣ_i + σʸ_i τʸ_i + σᶻ_i τᶻ_i)
+define V_alt ≔ (λ / 4) Σ_i (τˣ_i σˣ_{i+1} + τʸ_i σʸ_{i+1} + τᶻ_i σᶻ_{i+1})
+define V_nnn ≔ (λ / 4) Σ_i (σˣ_i σˣ_{i+1} + σʸ_i σʸ_{i+1} + σᶻ_i σᶻ_{i+1} + τˣ_i τˣ_{i+1} + τʸ_i τʸ_{i+1} + τᶻ_i τᶻ_{i+1})
+define H     ≔ H₀ + V_alt + (241 / 1000) V_nnn
+
+claim  H : Hermitian
+
+expand H_eff ≔ SW of H around H₀ to total order 3 in (λ)
+
+define e₀   ≔ ⟨vac| H_eff |vac⟩ / L
+define ω(k) ≔ one-particle dispersion of H_eff
+define Δ    ≔ ω(0)
+estimate (x_c, zν) from Δ by dlog-Padé in λ
+compare H_eff with exact spectrum

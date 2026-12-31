@@ -1,0 +1,51 @@
+-- H.-Y. Yang, A. M. Läuchli, F. Mila, and K. P. Schmidt,
+-- Effective Spin Model for the Spin-Liquid Phase of the Hubbard Model on the
+-- Triangular Lattice, Phys. Rev. Lett. 105, 267204 (2010).
+-- https://arxiv.org/abs/1006.5649
+--
+-- Single-band half-filled Hubbard model on the 2D triangular lattice Eq. (1):
+--   H = U Σ_i n_{i↑} n_{i↓} − t Σ_{⟨i,j⟩,σ} (c†_{iσ} c_{jσ} + h.c.),
+-- projected into the singly-occupied spin-1/2 manifold via linked-cluster
+-- Schrieffer-Wolff / continuous unitary transformation to 4th order in t/U
+-- (Eq. (2) & Fig. 1, p. 1–2). Extracts exact rational 2-spin couplings
+-- (J_{1,0} = 4 t²/U − 28 t⁴/U³, J_{1,1} = 4 t⁴/U³, J_{2,0} = 4 t⁴/U³),
+-- diamond-plaquette 4-spin ring-exchange couplings (J^{4sp}_{para} = 80 t⁴/U³,
+-- J^{4sp}_{diag} = −80 t⁴/U³), verifies vanishing scalar spin chirality at O(t³)
+-- under time-reversal symmetry, and validates the effective spin Hamiltonian
+-- against exact diagonalization of the Hubbard model on finite clusters
+-- (cf. Figs. 2–3, p. 2–3, approaching the 120° AFM → spin-liquid transition
+-- near U/t ≈ 10).
+model  Effective multi-spin model for the triangular-lattice Hubbard spin liquid
+
+units  U = 1
+given  Λ : triangular lattice on a torus (L by M)
+given  c↑, c↓ : fermion on vertices(Λ)
+given  U : energy
+given  t : small parameter
+given  𝒮 : spin rotations of (c↑, c↓)
+
+define H₀ ≔ U Σ_i c↑†_i c↑_i c↓†_i c↓_i
+define V  ≔ −t Σ_⟨i,j⟩ (c↑†_i c↑_j + c↑†_j c↑_i + c↓†_i c↓_j + c↓†_j c↓_i)
+define H  ≔ H₀ + V
+
+claim  H : Hermitian
+
+expand H_eff ≔ SW of H around H₀ to O(t⁵)
+
+define J1_t2  ≔ spin_exchange(H_eff, 0, 0, 1, 0, 2)
+define J1_t3  ≔ spin_exchange(H_eff, 0, 0, 1, 0, 3)
+define J1_t4  ≔ spin_exchange(H_eff, 0, 0, 1, 0, 4)
+define J2_t4  ≔ spin_exchange(H_eff, 0, 0, 2, 1, 4)
+define J3_t4  ≔ spin_exchange(H_eff, 0, 0, 2, 0, 4)
+define K_para ≔ ring_exchange(H_eff, 0, 0, 1, 0, 1, 1, 0, 1, 4)
+define K_diag ≔ ring_exchange(H_eff, 0, 0, 1, 1, 1, 0, 0, 1, 4)
+define χ_t3   ≔ spin_chirality(H_eff, 0, 0, 1, 0, 1, 1, 3)
+
+claim  J1_t2  = 4
+claim  J1_t3  = 0
+claim  J1_t4  = −28
+claim  J2_t4  = 4
+claim  J3_t4  = 4
+claim  K_para = 80
+claim  K_diag = −80
+claim  χ_t3   = 0

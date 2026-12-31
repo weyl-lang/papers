@@ -1,0 +1,49 @@
+-- C. Knetter and G. S. Uhrig, Perturbation Theory by Flow Equations: Dimerized and
+-- Frustrated S = 1/2 Chain, Eur. Phys. J. B 13, 209 (2000).
+-- https://arxiv.org/abs/cond-mat/9906243
+--
+-- Dimerized and frustrated antiferromagnetic S = 1/2 chain Eqs. (4)–(6) (p. 1):
+--   H₀ = Σ_i (S_{2i}·S_{2i+1} + 3/4),
+--   H_S = Σ_i [ S_{2i}·S_{2i-1} + α (S_{2i}·S_{2i-2} + S_{2i-1}·S_{2i+1}) ].
+-- Effective one-triplon Hamiltonian via Schrieffer-Wolff / continuous unitary
+-- transformation around isolated rung singlets (Sec. III–IV):
+--   1. Unfrustrated alternating chain (α = 0): exact rational ground-state energy
+--      e₀(λ) (Eq. (44), p. 7), one-triplon dispersion ω(k) (Eq. (39b) & Appendix C,
+--      p. 18), triplet gap Δ = ω(0) (Eq. (40)), and dlog-Padé extrapolation toward
+--      the gapless Heisenberg critical point λ_c = 1 (Sec. IV.B, p. 11, where
+--      multiplicative logarithmic corrections bias the bare dlog-Padé exponent
+--      above the Cross-Fisher value zν = 2/3).
+--   2. Critically frustrated chain (α = 241/1000 ≈ α_c = 0.241167, Sec. IV.B p. 11):
+--      logarithmic corrections vanish, bringing the dlog-Padé exponent closer to 2/3.
+--   3. Majumdar-Ghosh frustration (α = 1/2): dimer singlet product is exact
+--      (e₀ = -3/4 to all orders in λ, Eq. (44) factor (1 − 2α)² = 0).
+model  Dimerized and frustrated S = 1/2 Heisenberg chain: flow-equation perturbation and dlog-Padé criticality
+
+units  J = 1
+given  Λ : periodic chain of L sites
+given  σ, τ : spin-1/2 on vertices(Λ)
+given  J : energy
+given  λ : small parameter
+
+define H₀ ≔ (J / 4) Σ_i (σˣ_i τˣ_i + σʸ_i τʸ_i + σᶻ_i τᶻ_i)
+define V_alt ≔ (λ / 4) Σ_i (τˣ_i σˣ_{i+1} + τʸ_i σʸ_{i+1} + τᶻ_i σᶻ_{i+1})
+define V_nnn ≔ (λ / 4) Σ_i (σˣ_i σˣ_{i+1} + σʸ_i σʸ_{i+1} + σᶻ_i σᶻ_{i+1} + τˣ_i τˣ_{i+1} + τʸ_i τʸ_{i+1} + τᶻ_i τᶻ_{i+1})
+
+define H      ≔ H₀ + V_alt
+define H_mg   ≔ H₀ + V_alt + (1 / 2) V_nnn
+
+claim  H : Hermitian
+claim  H_mg : Hermitian
+
+expand H_eff    ≔ SW of H around H₀ to total order 3 in (λ)
+expand H_mg_eff ≔ SW of H_mg around H₀ to total order 2 in (λ)
+
+define e₀   ≔ ⟨vac| H_eff |vac⟩ / L
+define ω(k) ≔ one-particle dispersion of H_eff
+define Δ    ≔ ω(0)
+estimate (x_c, zν) from Δ by dlog-Padé in λ
+
+define e₀_mg ≔ ⟨vac| H_mg_eff |vac⟩ / L
+
+compare H_eff with exact spectrum
+compare H_mg_eff with exact spectrum
